@@ -131,6 +131,13 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
   <img src="image.jpeg" class="ticker-logo">
   <div class="ticker-wrap"><div class="ticker-track">📢 ডিসেম্বর মাসের চাঁদা ৫,০০০ যারা জমা দিয়েছেন &nbsp;•&nbsp; ইয়ামিন খান &nbsp;•&nbsp;সানাল নাজির &nbsp;•&nbsp;শাহ আলম&nbsp;•&nbsp; মফিকুল ইসলাম&nbsp;•&nbsp; আলি হোসেইন&nbsp;•&nbsp; জমা দেয়নি* ইকবাল হোসাইন* হাবিব* আল মামুন&nbsp;•&nbsp; প্ররিমিয়ার ব্যাংক Mofikul Islam and Monir 019812100003021 &nbsp;•&nbsp;  bKash: মফিকুল ইসলাম 01309937647 &nbsp;•&nbsp; চাঁদা জমা দেয়ার পর রশিদ জমা করুন &nbsp;•&nbsp;  বকেয়া: আল মামুন জুন থেক নভেম্বর ৩০,০০০ &nbsp;•&nbsp; মফিকুল ১০,০০০ &nbsp;•&nbsp;  ধলেশ্বরী সমিতি - সঞ্চয়ে সমৃদ্ধি</div></div>
 </div>
+  <div style="text-align:center; background:#eef6ff; padding:8px 0; font-size:15px; font-weight:600; color:#1a3a5f; border-bottom:1px solid #d0e2f5;">
+  📅 আজকের তারিখ: <span id="today-date"></span>
+</div>
+<script>
+  const today = new Date();
+  document.getElementById('today-date').innerText = today.toLocaleDateString('bn-BD', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+</script>
 <div class="wrap">
 <div id="home" class="page active">
 <div class="flex">
