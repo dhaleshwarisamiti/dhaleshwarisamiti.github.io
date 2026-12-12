@@ -154,6 +154,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="mini" style="flex:1"><div class="ic">👥</div><div style="font-size:13px">মোট বকেয়া</div><div class="stat" style="color:#dc2626">৪০,০০০ টাকা</div><div class="muted">২ জন × ১০,০০০</div></div>
 <div class="mini" style="flex:1"><div class="ic">👥</div><div style="font-size:13px">মোট সদস্য</div><div class="stat">৮ জন</div></div>
 </div></div>
+<div class="bluebox">
 <h3 style="text-align:center">রসিদ আপলোড করুন</h3>
 <p class="muted" style="text-align:center">পেমেন্টের রসিদ আপলোড করে জমা নিশ্চিত করুন</p>
 <div class="paytypes"><span id="payBkash" class="active" onclick="selectPay('bkash')">🌸 bKash</span><span id="payBank" onclick="selectPay('bank')">🏦 Premier Bank</span></div>
@@ -161,7 +162,6 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="upload">☁️ <b>রসিদের ছবি আপলোড করুন</b><br><small>JPG, PNG বা PDF • সর্বোচ্চ 5MB</small><br><br><input type="file" id="receiptFile" accept="image/*" style="display:none" onchange="uploadReceipt(this)"><button class="btn2" style="background:#fff;color:#333;border:1px solid #999" onclick="document.getElementById('receiptFile').click()">ফাইল নির্বাচন করুন</button><div id="receiptPreview"></div></div>
 </div>
 </div>
-
 </div>
 <div style="text-align:center;font-size:12px;color:#64748b;margin-top:14px">© ২০২৫ ধলেশ্বরী সমিতি • সংস্করণ ২.৬ - Live Hisab</div>
 </div>
@@ -252,7 +252,7 @@ histMay.push(["জুন ২০২৬","৫,০০০","বকেয়া"],["�
 {name:"Ali Hossain",bn:"আলি হোসাইন",phone:"+6582633519",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"sky",init:"A",paid:"১,২০,০০০",due:"০",history:histNov,photo:"",months:"২৩ মাস (জানু ২০২৫ - নভে ২০২৬)",extra:"১০,০০০ + ২২ × ৫,০০০",basePaid:120000,baseHistory:JSON.parse(JSON.stringify(histNov))}
 ];
 let pendings=[]; let receipts=[]; let currentIndex=0;
-function avatarHTML(m){ if(m.photo) return `<img src="${m.photo}" onerror="this.parentElement.textContent='${m.init}'">`; return m.init; }
+function avatarHTML(m){ if(m.photo) return `<img src="m.photo"onerror="this.parentElement.textContent='{m.init}'">`; return m.init; }
 function statusPill(m){ return m.status=='Due' ? `<span class="pill red">🔴 বকেয়া - ৳${m.due}</span>` : `<span class="pill green">◉ পরিশোধিত</span>`; }
 function recalcFromApproved(){
   members.forEach(m=>{
@@ -295,11 +295,11 @@ function recalcFromApproved(){
     openProfile(currentIndex);
   }
 }
-function renderM(list){document.getElementById('memberGrid').innerHTML=list.map(m=>{let idx=members.indexOf(m);return `<div class="card member" onclick="openProfile(${idx})"><div class="avatar ${m.cls}">${avatarHTML(m)}</div><div class="mname">${m.name}</div><div style="font-size:13px;color:#475569">${m.bn}</div><div class="muted">📞 ${m.phone}</div><div class="muted">যোগদান: ${m.join}</div><br>${statusPill(m)}<div style="font-size:12px;margin-top:6px">মোট জমা: ${m.paid}</div><div class="hint">প্রোফাইল দেখুন →</div></div>`}).join('')}
-function renderHome(){document.getElementById('homeList').innerHTML=members.map((m,i)=>`<div class="row" style="cursor:pointer" onclick="openProfile(${i})"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="avatar ${m.cls}">${avatarHTML(m)}</div><div style="min-width:0"><b>${m.name}</b><div class="muted" style="font-size:11px">মোট জমা: ${m.paid}${m.status=='Due'?' • বকেয়া: '+m.due:''}</div></div></div>${statusPill(m)}</div>`).join('')}
+function renderM(list){document.getElementById('memberGrid').innerHTML=list.map(m=>{let idx=members.indexOf(m);return `<div class="card member" onclick="openProfile(${idx})"><div class="avatar m.cls">{avatarHTML(m)}</div><div class="mname">m.name</div><divstyle="font-size:13px;color:#475569">{m.bn}</div><div class="muted">📞 ${m.phone}</div><div class="muted">যোগদান: m.join</div><br>{statusPill(m)}<div style="font-size:12px;margin-top:6px">মোট জমা: ${m.paid}</div><div class="hint">প্রোফাইল দেখুন →</div></div>`}).join('')}
+function renderHome(){document.getElementById('homeList').innerHTML=members.map((m,i)=>`<div class="row" style="cursor:pointer" onclick="openProfile(${i})"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="avatar m.cls">{avatarHTML(m)}</div><div style="min-width:0"><b>${m.name}</b><div class="muted" style="font-size:11px">মোট জমা: m.paid{m.status=='Due'?' • বকেয়া: '+m.due:''}</div></div></div>${statusPill(m)}</div>`).join('')}
 function renderHisabTable(){
-document.getElementById('hisabTable').innerHTML=`<tr><th>সদস্য</th><th>জানু ২০২৫</th><th>বাকি মাস</th><th>মোট জমা</th><th>মোট বকেয়া</th><th>স্ট্যাটাস</th></tr>`+members.map((m,i)=>`<tr style="cursor:pointer" onclick="openProfile(${i})"><td style="color:#1e40af;font-weight:700">${m.name} →</td><td>১০,০০০</td><td>${m.extra}</td><td><b style="color:#16a34a">${m.paid}</b></td><td><b style="color:#dc2626">${m.due}</b></td><td>${statusPill(m)}</td></tr>`).join('');
-document.getElementById('hisabCards').innerHTML=members.map((m,i)=>`<div class="hisab-item" onclick="openProfile(${i})"><div class="h-top"><div class="h-name">${m.name} →</div>${statusPill(m)}</div><div class="h-grid"><div class="h-box"><small>মোট জমা</small><b style="color:#16a34a">${m.paid}</b></div><div class="h-box"><small>মোট বকেয়া</small><b style="color:#dc2626">${m.due}</b></div></div><div class="muted" style="margin-top:8px;text-align:center">জানু ২০২৫: ১০,০০০ • ${m.extra}</div></div>`).join('');
+document.getElementById('hisabTable').innerHTML=`<tr><th>সদস্য</th><th>জানু ২০২৫</th><th>বাকি মাস</th><th>মোট জমা</th><th>মোট বকেয়া</th><th>স্ট্যাটাস</th></tr>`+members.map((m,i)=>`<tr style="cursor:pointer" onclick="openProfile(i)"><tdstyle="color:#1e40af;font-weight:700">{m.name} →</td><td>১০,০০০</td><td>m.extra</td><td><bstyle="color:#16a34a">{m.paid}</b></td><td><b style="color:#dc2626">m.due</b></td><td>{statusPill(m)}</td></tr>`).join('');
+document.getElementById('hisabCards').innerHTML=members.map((m,i)=>`<div class="hisab-item" onclick="openProfile(i)"><divclass="h-top"><divclass="h-name">{m.name} →</div>statusPill(m)</div><divclass="h-grid"><divclass="h-box"><small>মোটজমা</small><bstyle="color:#16a34a">{m.paid}</b></div><div class="h-box"><small>মোট বকেয়া</small><b style="color:#dc2626">${m.due}</b></div></div><div class="muted" style="margin-top:8px;text-align:center">জানু ২০২৫: ১০,০০০ • ${m.extra}</div></div>`).join('');
 }
 function openProfile(idx){
   currentIndex=idx; let m=members[idx];
@@ -315,7 +315,7 @@ function openProfile(idx){
   document.getElementById('pDueBox').innerHTML=m.status=='Due'?`<div class="dueBox">🔴 বকেয়া আছে: ${m.due} টাকা</div>`:'';
   document.getElementById('pNameInput').value=m.name;
   document.getElementById('pPhoneInput').value=m.phone;
-  document.getElementById('pHistory').innerHTML=m.history.map(h=>`<div class="row"><span>${h[0]}</span><span><b>${h[1]} টাকা</b></span><span class="pill ${h[2]=='পরিশোধিত'?'green':'red'}">${h[2]}</span></div>`).join('');
+  document.getElementById('pHistory').innerHTML=m.history.map(h=>`<div class="row"><span>h[0]</span><span><b>{h[1]} টাকা</b></span><span class="pill h[2]=='পরিশোধিত'?'green':'red'">{h[2]}</span></div>`).join('');
   renderReceipts();
   show('profile',document.getElementById('nav-profile'));
 }
@@ -355,7 +355,7 @@ function renderPendings(){
   if(pendingOnly.length==0){list.innerHTML='<div class="muted">এখনো কোনো পেন্ডিং জমা নেই।</div>';return;}
   list.innerHTML=pendings.map((p,i)=>{
     if(p.status!=='Pending') return '';
-    return `<div class="row"><div><b>${p.name}</b><div class="muted">${p.month} • ${formatDate(p.date)} • ${p.method} • ৳${p.amount||p.amt}</div></div><div style="display:flex;gap:6px;align-items:center">${isAccountant ? `<button class="btn-orange" onclick="approvePending(${i})">Approve</button>` : `<span class="muted" style="font-size:11px">🔒 Approve করতে<br>একাউন্টেন্ট লগইন করুন</span>`}<span class="pill orange">⏳ Pending</span></div></div>`;
+    return `<div class="row"><div><b>p.name</b><divclass="muted">{p.month} • ${formatDate(p.date)} • p.method•৳{p.amount||p.amt}</div></div><div style="display:flex;gap:6px;align-items:center">${isAccountant ? `<button class="btn-orange" onclick="approvePending(${i})">Approve</button>` : `<span class="muted" style="font-size:11px">🔒 Approve করতে<br>একাউন্টেন্ট লগইন করুন</span>`}<span class="pill orange">⏳ Pending</span></div></div>`;
   }).join('');
 }
 function approvePending(i){
@@ -425,10 +425,11 @@ function uploadProfileReceipt(input){
 function renderReceipts(){
   let box=document.getElementById('pReceipt');
   if(receipts.length==0){ box.innerHTML='<div class="muted">এখনো কোনো রিসিপ্ট আপলোড হয় নাই। হোম থেকে রসিদ আপলোড দিলে এখানে দেখা যাবে।</div>'; return; }
-  box.innerHTML=receipts.map((src,i)=>`<div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:10px"><b>রসিদ #${i+1} - ${members[currentIndex].name}</b><img src="${src}" class="receiptImg"><div class="pill green" style="margin-top:8px">✅ Verified</div></div>`).join('');
+  box.innerHTML=receipts.map((src,i)=>`<div style="border:1px solid #e5e7eb;border-radius:10px;padding:10px;margin-bottom:10px"><b>রসিদ #${i+1} - members[currentIndex].name</b><imgsrc="{src}" class="receiptImg"><div class="pill green" style="margin-top:8px">✅ Verified</div></div>`).join('');
 }
 renderM(members);renderHome();renderHisabTable();openProfile(0);show('home',document.getElementById('nav-home'));
 loadPhotosFromDrive(); loadPendings();
 </script>
 </body>
 </html>
+
