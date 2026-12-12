@@ -140,7 +140,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 </script>
 <div class="wrap">
 <div id="home" class="page active">
-<div style="display:flex; flex-direction:column; gap:16px;">
+<div class="flex">
 <div class="card">
 <div class="home-head"><h3>সদস্যদের পেমেন্ট অবস্থা - ৮ জন</h3><span class="due-pill">● মোট বকেয়া ৪০,০০০ টাকা</span></div>
 <div class="month-line">মাসের বিস্তারিত ∨ নভেম্বর ২০২৬ ∨</div>
@@ -155,55 +155,13 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="mini" style="flex:1"><div class="ic">👥</div><div style="font-size:13px">মোট সদস্য</div><div class="stat">৮ জন</div></div>
 </div></div>
 <div class="bluebox">
-  <h3 style="text-align:center">মাসিক জমা - <span id="month-name">ডিসেম্বর</span></h3>
-  <p class="muted" style="text-align:center">মোট লক্ষ্য: ৪০,০০০ টাকা • জনপ্রতি ৫,০০০ টাকা</p>
-  <div style="background:#fff; border-radius:10px; padding:12px; margin-top:10px; text-align:center;">
-    <div style="font-size:14px;">জমা হয়েছে: <b id="paid-count-text" style="color:#16a34a;">৫ জন × ৫,০০০ = ২৫,০০০ টাকা</b></div>
-    <div style="font-size:19px; margin-top:6px;">বাকি আছে: <b id="remain-text" style="color:#dc2626;">১৫,০০০ টাকা</b></div>
-    <div class="muted" id="calc-text" style="margin-top:4px;">৪০,০০০ - ২৫,০০০ = ১৫,০০০</div>
-    <div style="background:#e5e7eb; height:12px; border-radius:20px; margin-top:10px; overflow:hidden;">
-      <div id="progress-bar" style="width:62.5%; height:100%; background:#16a34a;"></div>
-    </div>
-  </div>
-  <div style="background:#fff; border-radius:10px; padding:12px; margin-top:10px;">
-    <b>যারা জমা দিয়েছেন (৫/৮)</b>
-    <div id="dec-list" style="margin-top:8px;"></div>
-  </div>
-  <div style="display:flex; gap:10px; margin-top:14px;">
-    <button onclick="showNumber('bkash')" style="flex:1; background:#e2136e; color:white; padding:12px; border:none; border-radius:8px; font-weight:700;">🌸 bKash</button>
-    <button onclick="showNumber('bank')" style="flex:1; background:#0a4db3; color:white; padding:12px; border:none; border-radius:8px; font-weight:700;">🏦 Premier Bank</button>
-  </div>
-  <div id="bkash-box" style="display:none; background:#ffe4ef; padding:12px; border-radius:8px; margin-top:10px; text-align:center;">
-    <b>বিকাশ: মফিকুল ইসলাম</b><br>01309937647<br>
-    <button onclick="navigator.clipboard.writeText('01309937647'); alert('কপি হয়ে গেছে!')">কপি</button>
-  </div>
-  <div id="bank-box" style="display:none; background:#e3efff; padding:12px; border-radius:8px; margin-top:10px; text-align:center;">
-    <b>প্রিমিয়ার ব্যাংক: Mofikul Islam and Monir</b><br>019812100003021<br>
-    <button onclick="navigator.clipboard.writeText('019812100003021'); alert('কপি হয়ে গেছে!')">কপি</button>
-  </div>
+<h3 style="text-align:center">রসিদ আপলোড করুন</h3>
+<p class="muted" style="text-align:center">পেমেন্টের রসিদ আপলোড করে জমা নিশ্চিত করুন</p>
+<div class="paytypes"><span id="payBkash" class="active" onclick="selectPay('bkash')">🌸 bKash</span><span id="payBank" onclick="selectPay('bank')">🏦 Premier Bank</span></div>
+<div class="payinfo" id="payInfo">📱 bKash নাম্বার: <span style="color:#e2136e">01309937647</span><br><small style="font-weight:400;color:#64748b">নাম: Mofikul Islam • Send Money করে রসিদ আপলোড দিন</small></div>
+<div class="upload">☁️ <b>রসিদের ছবি আপলোড করুন</b><br><small>JPG, PNG বা PDF • সর্বোচ্চ 5MB</small><br><br><input type="file" id="receiptFile" accept="image/*" style="display:none" onchange="uploadReceipt(this)"><button class="btn2" style="background:#fff;color:#333;border:1px solid #999" onclick="document.getElementById('receiptFile').click()">ফাইল নির্বাচন করুন</button><div id="receiptPreview"></div></div>
 </div>
-<script>
-let decPaid = ["Yamin Khan","Sanal Nazir","Shaha Alam","Mofikul Islam","Ali Hossain"];
-function renderDec(){
-  const total = 40000;
-  const paidAmount = decPaid.length * 5000;
-  const remain = total - paidAmount;
-  document.getElementById('paid-count-text').innerText = decPaid.length + ' জন × ৫,০০০ = ' + paidAmount.toLocaleString('bn-BD') + ' টাকা';
-  document.getElementById('remain-text').innerText = remain.toLocaleString('bn-BD') + ' টাকা';
-  document.getElementById('calc-text').innerText = '৪০,০০০ - ' + paidAmount.toLocaleString('bn-BD') + ' = ' + remain.toLocaleString('bn-BD');
-  document.getElementById('progress-bar').style.width = (paidAmount/total*100) + '%';
-  document.getElementById('dec-list').innerHTML = decPaid.map(n => `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1f5f9;"><span>✅ ${n}</span><b style="color:#16a34a;">৫,০০০ - পরিশোধিত</b></div>`).join('');
-  const m = new Date().toLocaleDateString('bn-BD',{month:'long'});
-  document.getElementById('month-name').innerText = m;
-}
-function showNumber(type){
-  const b = document.getElementById('bkash-box');
-  const k = document.getElementById('bank-box');
-  if(type==='bkash'){ b.style.display = b.style.display==='block'?'none':'block'; k.style.display='none'; }
-  else { k.style.display = k.style.display==='block'?'none':'block'; b.style.display='none'; }
-}
-renderDec();
-</script>
+</div>
 </div>
 <div style="text-align:center;font-size:12px;color:#64748b;margin-top:14px">© ২০২৫ ধলেশ্বরী সমিতি • সংস্করণ ২.৬ - Live Hisab</div>
 </div>
