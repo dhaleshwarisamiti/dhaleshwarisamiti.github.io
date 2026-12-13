@@ -426,36 +426,7 @@ function renderReceipts(){
 }
 renderM(members);renderHome();renderHisabTable();openProfile(0);show('home',document.getElementById('nav-home'));
 loadPhotosFromDrive(); loadPendings();
-// ===== AUTO ROTATOR - TICKER ER NICHE =====
-var monthNamesBN = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
-var todayDateRot = new Date();
-var currentMonthNameRot = monthNamesBN[todayDateRot.getMonth()];
-var currentYearRot = todayDateRot.getFullYear();
-var decDueNames = ["হাবিব - ৫,০০০ বাকি", "আল মামুন - ৫,০০০ বাকি", "ইকবাল - ৫,০০০ বাকি"];
-var novDueNames = ["হাবিব - ৫,০০০ বাকি", "আল মামুন - ৫,০০০ বাকি"];
-var decMessagesAuto = [];
-decMessagesAuto.push("📅 " + currentMonthNameRot + " " + currentYearRot + " • মোট লক্ষ্য ৪০,০০০ টাকা - ৮ জন x ৫,০০০");
-decMessagesAuto.push("✅ জমা দিয়েছেন - ইয়ামিন ৫,০০০ • সানাল ৫,০০০ • মফিকুল ৫,০০০ • শাহ আলম ৫,০০০ • আলী হোসাইন ৫,০০০");
-decMessagesAuto.push("⚠️ ডিসেম্বর বাকি ১৫,০০০ টাকা");
-for(var i=0;i<decDueNames.length;i++){ decMessagesAuto.push("🔴 ডিসেম্বর দেয়নি: " + decDueNames[i]); }
-decMessagesAuto.push("⚠️ নভেম্বর বাকি যারা দেয়নি");
-for(var j=0;j<novDueNames.length;j++){ decMessagesAuto.push("🔴 নভেম্বর দেয়নি: " + novDueNames[j]); }
-decMessagesAuto.push("⚠️ বাকি আছে ১৫,০০০ টাকা");
-var decIndex2 = 0;
-function rotateDecTextAuto(){
-var el = document.getElementById('decRotatorText');
-if(!el) return;
-el.classList.add('hide');
-setTimeout(function(){
-decIndex2 = decIndex2 + 1;
-if(decIndex2 >= decMessagesAuto.length){ decIndex2 = 0; }
-el.textContent = decMessagesAuto[decIndex2];
-el.classList.remove('hide');
-}, 500);
-}
-var firstRotEl = document.getElementById('decRotatorText');
-if(firstRotEl){ firstRotEl.textContent = decMessagesAuto[0]; }
-setInterval(rotateDecTextAuto, 3000);
+AUTO ROTATOR
 </script>
 </body>
 </html>
