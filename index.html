@@ -426,36 +426,72 @@ function renderReceipts(){
 }
 renderM(members);renderHome();renderHisabTable();openProfile(0);show('home',document.getElementById('nav-home'));
 loadPhotosFromDrive(); loadPendings();
-// ===== AUTO ROTATOR - TICKER ER NICHE =====
 var monthNamesBN = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
-var todayDateRot = new Date();
-var currentMonthNameRot = monthNamesBN[todayDateRot.getMonth()];
-var currentYearRot = todayDateRot.getFullYear();
-var decDueNames = ["হাবিব - ৫,০০০ বাকি", "আল মামুন - ৫,০০০ বাকি", "ইকবাল - ৫,০০০ বাকি"];
-var novDueNames = ["হাবিব - ৫,০০০ বাকি", "আল মামুন - ৫,০০০ বাকি"];
+var allMemberNames = ["Yamin Khan","Sanal Nazir","Al Mamun","Mofikul Islam","Habib Ullah","Iqbal Hossain","Shaha Alam","Ali Hossain"];
+var allMemberNamesBN = {"Yamin Khan":"ইয়ামিন খান","Sanal Nazir":"সানাল নাজির","Al Mamun":"আল মামুন","Mofikul Islam":"মফিকুল ইসলাম","Habib Ullah":"হাবিব উল্লাহ","Iqbal Hossain":"ইকবাল হোসাইন","Shaha Alam":"শাহা আলম","Ali Hossain":"আলী হোসাইন"};
 var decMessagesAuto = [];
-decMessagesAuto.push("📅 " + currentMonthNameRot + " " + currentYearRot + " • মোট লক্ষ্য ৪০,০০০ টাকা - ৮ জন x ৫,০০০");
-decMessagesAuto.push("✅ জমা দিয়েছেন - ইয়ামিন ৫,০০০ • সানাল ৫,০০০ • মফিকুল ৫,০০০ • শাহ আলম ৫,০০০ • আলী হোসাইন ৫,০০০");
-decMessagesAuto.push("⚠️ ডিসেম্বর বাকি ১৫,০০০ টাকা");
-for(var i=0;i<decDueNames.length;i++){ decMessagesAuto.push("🔴 ডিসেম্বর দেয়নি: " + decDueNames[i]); }
-decMessagesAuto.push("⚠️ নভেম্বর বাকি যারা দেয়নি");
-for(var j=0;j<novDueNames.length;j++){ decMessagesAuto.push("🔴 নভেম্বর দেয়নি: " + novDueNames[j]); }
-decMessagesAuto.push("⚠️ বাকি আছে ১৫,০০০ টাকা");
 var decIndex2 = 0;
-function rotateDecTextAuto(){
-var el = document.getElementById('decRotatorText');
-if(!el) return;
-el.classList.add('hide');
-setTimeout(function(){
-decIndex2 = decIndex2 + 1;
-if(decIndex2 >= decMessagesAuto.length){ decIndex2 = 0; }
-el.textContent = decMessagesAuto[decIndex2];
-el.classList.remove('hide');
-}, 500);
+function getMonthLabel(offset){
+  var d = new Date();
+  d.setMonth(d.getMonth() + offset);
+  var mName = monthNamesBN[d.getMonth()];
+  var yBN = String(d.getFullYear()).replace(/[0-9]/g, function(ch){ return "০১২৩৪৫৬৭৮৯"[ch]; });
+  return mName + " " + yBN;
 }
-var firstRotEl = document.getElementById('decRotatorText');
-if(firstRotEl){ firstRotEl.textContent = decMessagesAuto[0]; }
+function getPaidNamesForMonth(monthLabel){
+  var paid = [];
+  for(var k=0;k<pendings.length;k++){
+    var p = pendings[k];
+    if(p.status === 'Approved' && p.month === monthLabel){
+      if(paid.indexOf(p.name) === -1) paid.push(p.name);
+    }
+  }
+  return paid;
+}
+function buildAutoRotator(){
+  var curLabel = getMonthLabel(0);
+  var prevLabel = getMonthLabel(-1);
+  var curPaid = getPaidNamesForMonth(curLabel);
+  var curDue = [];
+  for(var i=0;i<allMemberNames.length;i++){ if(curPaid.indexOf(allMemberNames[i]) === -1) curDue.push(allMemberNames[i]); }
+  var prevPaid = getPaidNamesForMonth(prevLabel);
+  var prevDue = [];
+  for(var j=0;j<allMemberNames.length;j++){ if(prevPaid.indexOf(allMemberNames[j]) === -1) prevDue.push(allMemberNames[j]); }
+  decMessagesAuto = [];
+  decMessagesAuto.push("📅 " + curLabel + " • মোট লক্ষ্য ৪০,০০০ টাকা - ৮ জন x ৫,০০০");
+  if(curDue.length > 0){
+    decMessagesAuto.push("⚠️ " + curLabel + " বাকি " + (curDue.length * 5000) + " টাকা");
+    for(var b=0;b<curDue.length;b++){ decMessagesAuto.push("🔴 " + curLabel + " দেয়নি: " + (allMemberNamesBN[curDue[b]] || curDue[b]) + " - ৫,০০০ বাকি"); }
+  } else {
+    decMessagesAuto.push("✅ " + curLabel + " - সবাই জমা দিয়েছে 🎉");
+  }
+  if(prevDue.length > 0){
+    decMessagesAuto.push("⚠️ " + prevLabel + " বাকি যারা দেয়নি");
+    for(var c=0;c<prevDue.length;c++){ decMessagesAuto.push("🔴 " + prevLabel + " দেয়নি: " + (allMemberNamesBN[prevDue[c]] || prevDue[c]) + " - ৫,০০০ বাকি"); }
+  } else {
+    decMessagesAuto.push("✅ " + prevLabel + " - সবাই জমা দিয়েছে 🎉");
+  }
+  var el0 = document.getElementById('decRotatorText');
+  if(el0){ el0.textContent = decMessagesAuto[0]; }
+  decIndex2 = 0;
+}
+function rotateDecTextAuto(){
+  var el = document.getElementById('decRotatorText');
+  if(!el) return;
+  el.classList.add('hide');
+  setTimeout(function(){
+    decIndex2 = decIndex2 + 1;
+    if(decIndex2 >= decMessagesAuto.length){ decIndex2 = 0; }
+    el.textContent = decMessagesAuto[decIndex2];
+    el.classList.remove('hide');
+  }, 500);
+}
+buildAutoRotator();
 setInterval(rotateDecTextAuto, 3000);
+setTimeout(buildAutoRotator, 2000);
+setInterval(buildAutoRotator, 5000);
+
+
 </script>
 </body>
 </html>
