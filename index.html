@@ -458,29 +458,27 @@ function renderReceipts(){
 renderM(members);renderHome();renderHisabTable();openProfile(0);show('home',document.getElementById('nav-home'));
 loadPhotosFromDrive(); loadPendings();
 // ===== নতুন টিকার লজিক - Google Sheet / members থেকে =====
-var dhMonthNames = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
-var dhCurrentMonth = "ডিসেম্বর";
-var dhPi=0, dhUi=0;
-var dhBNMap = {"Yamin Khan":"ইয়ামিন খান","Sanal Nazir":"সানাল নাজির","Al Mamun":"আল মামুন","Mofikul Islam":"মফিকুল ইসলাম","Habib Ullah":"হাবিব উল্লাহ","Iqbal Hossain":"ইকবাল হোসাইন","Shaha Alam":"শাহা আলম","Ali Hossain":"আলী হোসাইন"};
-function dhToBn2(n){ return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[d];}); }
-function dhFormat2(n){ if(n>=1000) return dhToBn2(Math.floor(n/1000))+" হাজার"; return dhToBn2(n); }
-// এই ফাংশনটা তোমার Sheet অনুযায়ী হিসাব করে - ডিসেম্বরে ডেমো ডাটা, বাকি মাস members history থেকে
+// ===== শুধু ২০২৬ সালের ফাইনাল হিসাব =====
+var dhMonthNames = ["জানুয়ারি ২০২৬","ফেব্রুয়ারি ২০২৬","মার্চ ২০২৬","এপ্রিল ২০২৬","মে ২০২৬","জুন ২০২৬","জুলাই ২০২৬","আগস্ট ২০২৬","সেপ্টেম্বর ২০২৬","অক্টোবর ২০২৬","নভেম্বর ২০২৬","ডিসেম্বর ২০২৬"];
+var dhCurrentMonth = "ডিসেম্বর ২০২৬";
+
+var dhAllData = {
+  "জানুয়ারি ২০২৬":  {target:40000, paid:40000, paidNames:["১ ইয়ামিন খান","২ সানাল নাজির","৩ আল মামুন","৪ মফিকুল ইসলাম","৫ হাবিব উল্লাহ","৬ ইকবাল হোসাইন","৭ শাহা আলম","৮ আলী হোসাইন"], unpaidNames:["- সবাই জমা দিয়েছে"]},
+  "ফেব্রুয়ারি ২০২৬": {target:40000, paid:40000, paidNames:["১ ইয়ামিন খান","২ সানাল নাজির","৩ আল মামুন","৪ মফিকুল ইসলাম","৫ হাবিব উল্লাহ","৬ ইকবাল হোসাইন","৭ শাহা আলম","৮ আলী হোসাইন"], unpaidNames:["- সবাই জমা দিয়েছে"]},
+  "মার্চ ২০২৬":      {target:40000, paid:40000, paidNames:["১ ইয়ামিন খান","২ সানাল নাজির","৩ আল মামুন","৪ মফিকুল ইসলাম","৫ হাবিব উল্লাহ","৬ ইকবাল হোসাইন","৭ শাহা আলম","৮ আলী হোসাইন"], unpaidNames:["- সবাই জমা দিয়েছে"]},
+  "এপ্রিল ২০২৬":     {target:40000, paid:40000, paidNames:["১ ইয়ামিন খান","২ সানাল নাজির","৩ আল মামুন","৪ মফিকুল ইসলাম","৫ হাবিব উল্লাহ","৬ ইকবাল হোসাইন","৭ শাহা আলম","৮ আলী হোসাইন"], unpaidNames:["- সবাই জমা দিয়েছে"]},
+  "মে ২০২৬":        {target:40000, paid:40000, paidNames:["১ ইয়ামিন খান","২ সানাল নাজির","৩ আল মামুন","৪ মফিকুল ইসলাম","৫ হাবিব উল্লাহ","৬ ইকবাল হোসাইন","৭ শাহা আলম","৮ আলী হোসাইন"], unpaidNames:["- সবাই জমা দিয়েছে"]},
+  "জুন ২০২৬":       {target:40000, paid:30000, paidNames:["১ ইয়ামিন খান","২ সানাল নাজির","৫ হাবিব উল্লাহ","৬ ইকবাল হোসাইন","৭ শাহা আলম","৮ আলী হোসাইন"], unpaidNames:["৩ আল মামুন","৪ মফিকুল ইসলাম"]},
+  "জুলাই ২০২৬":     {target:40000, paid:30000, paidNames:["১ ইয়ামিন খান","২ সানাল নাজির","৫ হাবিব উল্লাহ","৬ ইকবাল হোসাইন","৭ শাহা আলম","৮ আলী হোসাইন"], unpaidNames:["৩ আল মামুন","৪ মফিকুল ইসলাম"]},
+  "আগস্ট ২০২৬":     {target:40000, paid:35000, paidNames:["১ ইয়ামিন খান","২ সানাল নাজির","৪ মফিকুল ইসলাম","৫ হাবিব উল্লাহ","৬ ইকবাল হোসাইন","৭ শাহা আলম","৮ আলী হোসাইন"], unpaidNames:["৩ আল মামুন"]},
+  "সেপ্টেম্বর ২০২৬": {target:40000, paid:35000, paidNames:["১ ইয়ামিন খান","২ সানাল নাজির","৪ মফিকুল ইসলাম","৫ হাবিব উল্লাহ","৬ ইকবাল হোসাইন","৭ শাহা আলম","৮ আলী হোসাইন"], unpaidNames:["৩ আল মামুন"]},
+  "অক্টোবর ২০২৬":   {target:40000, paid:35000, paidNames:["১ ইয়ামিন খান","২ সানাল নাজির","৪ মফিকুল ইসলাম","৫ হাবিব উল্লাহ","৬ ইকবাল হোসাইন","৭ শাহা আলম","৮ আলী হোসাইন"], unpaidNames:["৩ আল মামুন"]},
+  "নভেম্বর ২০২৬":   {target:40000, paid:35000, paidNames:["১ ইয়ামিন খান","২ সানাল নাজির","৪ মফিকুল ইসলাম","৫ হাবিব উল্লাহ","৬ ইকবাল হোসাইন","৭ শাহা আলম","৮ আলী হোসাইন"], unpaidNames:["৩ আল মামুন"]},
+  "ডিসেম্বর ২০২৬":   {target:40000, paid:35000, paidNames:["১ ইয়ামিন খান","২ সানাল নাজির","৪ মফিকুল ইসলাম","৫ হাবিব উল্লাহ","৬ ইকবাল হোসাইন","৭ শাহা আলম","৮ আলী হোসাইন"], unpaidNames:["৩ আল মামুন"]}
+};
+
 function dhGetDataForMonth(monthName){
-  // ডিসেম্বর ২০২৬ - তুমি চাইলে এখানে সংখ্যা বদলায় দিও
-  if(monthName==="ডিসেম্বর"){
-    return {target:40000, paid:25000, paidNames:["১ শাহ আলম","২ মফিকুল","৩ ইয়ামিন খান","৪ সানাল নাজির","৫ আলি হোসাইন"], unpaidNames:["৬ আল মামুন","৭ হাবিব","৮ ইকবাল","৮ মফিকুল ইসলাম"]};
-  }
-  // বাকি মাস - members history থেকে অটো
-  var paidNames=[], unpaidNames=[], paidCount=0;
-  members.forEach(function(m, idx){
-    var found=null;
-    for(var i=0;i<m.history.length;i++){ if(m.history[i][0].indexOf(monthName)===0){ found=m.history[i]; break; } }
-    if(found && found[2]==="পরিশোধিত"){ paidNames.push((idx+1)+" "+(dhBNMap[m.name]||m.name)); paidCount++; }
-    else if(found && found[2]==="বকেয়া"){ unpaidNames.push((idx+1)+" "+(dhBNMap[m.name]||m.name)); }
-  });
-  if(paidNames.length===0) paidNames=["- কেউ জমা দেয়নি"];
-  if(unpaidNames.length===0) unpaidNames=["- সবাই জমা দিয়েছে"];
-  return {target:40000, paid:paidCount*5000, paidNames:paidNames, unpaidNames:unpaidNames};
+  return dhAllData[monthName] || {target:40000, paid:0, paidNames:["- কোনো ডাটা নাই"], unpaidNames:["- কোনো ডাটা নাই"]};
 }
 function dhUpdateTicker(){
   var d = dhGetDataForMonth(dhCurrentMonth);
@@ -505,7 +503,7 @@ function dhRotateNames(){
     pEl.style.opacity=1; uEl.style.opacity=1;
     dhPi++; dhUi++;
   },400);
-}
+} 
 document.getElementById('dhMonths').innerHTML = dhMonthNames.map(function(m){ return `<span onclick="event.stopPropagation();dhCurrentMonth='${m}';dhUpdateTicker();document.getElementById('dhMonths').classList.remove('show')">${m}</span>`; }).join('');
 document.addEventListener('click', function(e){ if(!e.target.closest('.dh-red')){ var mm=document.getElementById('dhMonths'); if(mm) mm.classList.remove('show'); } });
 dhUpdateTicker();
