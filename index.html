@@ -55,16 +55,28 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .profile-head .p-info b{display:block;font-size:19px;line-height:1.35;word-break:break-word;white-space:normal}
 .profile-head .p-info .muted{word-break:break-word}
 .profile-head .p-btn{flex-shrink:0}
+/* ===== নতুন টিকার - ৫ বক্স, স্ক্রলিং নাই, বক্স লম্বা হবে না ===== */
+.dh-ticker{font-family:'Hind Siliguri',sans-serif;display:flex;gap:8px;padding:8px;background:#f8f9fa;flex-wrap:wrap}
+.dh-box{flex:1;min-width:160px;border-radius:10px;color:#fff;padding:12px 10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.12);position:relative;min-height:78px;display:flex;flex-direction:column;justify-content:center}
+.dh-box b{font-size:19px;line-height:1.3;display:block}
+.dh-box small{font-size:14px;opacity:.95}
+.dh-red{background:#e11d2e;cursor:pointer}
+.dh-orange{background:#f97316}
+.dh-green{background:#16a34a}
+.dh-blue{background:#2563eb}
+.dh-pink{background:#db2777}
+.dh-progress{height:6px;background:rgba(255,255,255,.4);border-radius:20px;margin-top:8px;overflow:hidden}
+.dh-progress i{display:block;height:100%;background:#fff;width:50%}
+.dh-months{display:none;position:absolute;top:100%;left:0;right:0;z-index:99;background:#fff;color:#222;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.2);padding:8px;grid-template-columns:1fr 1fr;gap:4px}
+.dh-months span{padding:7px;border-radius:6px;cursor:pointer;font-size:15px;font-weight:600;display:block;text-align:center}
+.dh-months span:hover,.dh-months span.active{background:#e11d2e;color:#fff}
+.dh-months.show{display:grid}
+.dh-fade{transition:opacity .4s}
 @media(max-width:800px){.flex{flex-direction:column}.grid{grid-template-columns:repeat(2,1fr)}.top{flex-direction:column;gap:8px;padding:10px}.top nav{gap:16px;font-size:15px;justify-content:center;width:100%}.header-title .t{font-size:22px}}
 .menu-btn{display:none;font-size:32px;background:none;border:none;cursor:pointer;color:#1e5cb8}
 .home-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .due-pill{font-size:11px;color:#dc2626;white-space:nowrap}
 .month-line{text-align:right;font-size:12px;margin-bottom:8px}
-.ticker{background:#1e40af;color:#fff;display:flex;align-items:center;gap:10px;padding:5px 10px;overflow:hidden}
-.ticker-logo{width:38px;height:38px;flex-shrink:0;background:#fff;border-radius:50%;padding:3px;object-fit:contain}
-.ticker-wrap{flex:1;overflow:hidden;white-space:nowrap}
-.ticker-track{display:inline-block;padding-left:100%;animation:ticker 38s linear infinite;font-size:14px;font-weight:700}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .datetime-bar{background:#fff;text-align:center;padding:7px 10px;font-size:13px;font-weight:700;color:#1e40af;border-bottom:1px solid #e2e8f0;white-space:nowrap;overflow:hidden}
 .datetime-bar span{color:#0f172a}
 .hisab-card{display:none}
@@ -75,9 +87,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .hisab-item .h-box{flex:1;background:#fff;border-radius:10px;padding:8px;text-align:center;border:1px solid #eef2f7}
 .hisab-item .h-box small{font-size:11px;color:#64748b}
 .hisab-item .h-box b{font-size:15px;display:block;margin-top:2px}
-.dec-rotator{background:#fff7ed;border-bottom:1px solid #fed7aa;text-align:center;padding:10px;font-size:15px;font-weight:800;color:#1e40af;min-height:42px;display:flex;align-items:center;justify-content:center}
-.dec-rotator span{transition:opacity 0.5s;opacity:1}
-.dec-rotator span.hide{opacity:0}
 @media(max-width:700px){
 .top{flex-direction:row!important;position:relative;background:#ffffff}
 .header-title{flex:1;text-align:left;background:#ffffff}
@@ -89,10 +98,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .home-head h3{font-size:20px;line-height:1.3;margin-bottom:2px}
 .month-line{text-align:left;margin-top:6px}
 .pill{font-size:11px;padding:6px 9px}
-.ticker{font-size:13px;padding:8px 0}
-.ticker-track{animation-duration:32s}
+.dh-box{min-width:45%}
+.dh-box b{font-size:16px}
 .datetime-bar{font-size:12px;padding:6px 8px}
-.dec-rotator{font-size:13px;padding:8px}
 #hisabTable{display:none}
 .hisab-card{display:block}
 .profile-head{flex-direction:column;text-align:center;align-items:center}
@@ -131,10 +139,32 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="header-title" onclick="goHome()" style="display:flex; align-items:center; gap:10px; cursor:pointer; background:#ffffff;" title="হোমে যান"><img src="title.header.jpeg"style="height:52px; width:auto; max-width:280px; object-fit:contain; flex-shrink:0; background:#ffffff; display:block;"></div>
 <button class="menu-btn" onclick="document.querySelector('.top nav').classList.toggle('open')">⋮</button><nav><a id="nav-home" class="active" onclick="show('home',this)">হোম</a><a id="nav-members" onclick="show('members',this)">সদস্য</a><a id="nav-hisab" onclick="show('hisab',this)">হিসাব</a><a id="nav-profile" onclick="show('profile',this)">প্রোফাইল</a></nav>
 </div>
-<div class="ticker">
-  <div class="ticker-wrap"><div class="ticker-track">📢 ডিসেম্বর মাসের চাঁদা ৫,০০০ টাকা জমা দিন &nbsp;•&nbsp; প্ররিমিয়ার ব্যাংক Mofikul Islam and Monir 019812100003021 &nbsp;•&nbsp;  bKash: মফিকুল ইসলাম 01309937647 &nbsp;•&nbsp; চাঁদা জমা দেয়ার পর রশিদ জমা করুন &nbsp;•&nbsp;  বকেয়া: আল মামুন জুন থেক নভেম্বর ৩০,০০০ &nbsp;•&nbsp; মফিকুল ১০,০০০ &nbsp;•&nbsp;  ধলেশ্বরী সমিতি - সঞ্চয়ে সমৃদ্ধি</div></div>
+<!-- ===== নতুন টিকার শুরু - শুধু এই একটাই থাকবে ===== -->
+<div class="dh-ticker">
+  <div class="dh-box dh-red" onclick="document.getElementById('dhMonths').classList.toggle('show')">
+    <b>📅 <span id="dhMonthName">ডিসেম্বর</span> আপডেট ▼</b>
+    <small>মাস বাছাই করুন</small>
+    <div class="dh-months" id="dhMonths"></div>
+  </div>
+  <div class="dh-box dh-orange">
+    <b>🎯 লক্ষ্যমাত্রা <span id="dhTarget">৪০ হাজার</span></b>
+    <div class="dh-progress"><i id="dhBar"></i></div>
+    <small id="dhPercent">৫০% সম্পন্ন</small>
+  </div>
+  <div class="dh-box dh-green">
+    <b>💰 জমা হয়েছে <span id="dhPaid">২০ হাজার</span></b>
+    <small>মোট জমা</small>
+  </div>
+  <div class="dh-box dh-blue">
+    <b>✅ জমা করেছেন:</b>
+    <b class="dh-fade" id="dhPaidName">১ ইয়ামিন খান</b>
+  </div>
+  <div class="dh-box dh-pink">
+    <b>⏰ জমা দেয়নি:</b>
+    <b class="dh-fade" id="dhUnpaidName">৫ শাহা আলম</b>
+  </div>
 </div>
-<div class="dec-rotator"><span id="decRotatorText">📅 লোড হচ্ছে...</span></div>
+<!-- ===== নতুন টিকার শেষ ===== -->
 <div class="wrap">
 <div id="home" class="page active">
 <div class="flex">
@@ -291,6 +321,7 @@ function recalcFromApproved(){
   if(document.getElementById('profile').classList.contains('active')){
     openProfile(currentIndex);
   }
+  if(typeof dhUpdateTicker==='function') dhUpdateTicker();
 }
 function renderM(list){document.getElementById('memberGrid').innerHTML=list.map(m=>{let idx=members.indexOf(m);return `<div class="card member" onclick="openProfile(${idx})"><div class="avatar ${m.cls}">${avatarHTML(m)}</div><div class="mname">${m.name}</div><div style="font-size:13px;color:#475569">${m.bn}</div><div class="muted">📞 ${m.phone}</div><div class="muted">যোগদান: ${m.join}</div><br>${statusPill(m)}<div style="font-size:12px;margin-top:6px">মোট জমা: ${m.paid}</div><div class="hint">প্রোফাইল দেখুন →</div></div>`}).join('')}
 function renderHome(){document.getElementById('homeList').innerHTML=members.map((m,i)=>`<div class="row" style="cursor:pointer" onclick="openProfile(${i})"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="avatar ${m.cls}">${avatarHTML(m)}</div><div style="min-width:0"><b>${m.name}</b><div class="muted" style="font-size:11px">মোট জমা: ${m.paid}${m.status=='Due'?' • বকেয়া: '+m.due:''}</div></div></div>${statusPill(m)}</div>`).join('')}
@@ -426,72 +457,59 @@ function renderReceipts(){
 }
 renderM(members);renderHome();renderHisabTable();openProfile(0);show('home',document.getElementById('nav-home'));
 loadPhotosFromDrive(); loadPendings();
-var monthNamesBN = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
-var allMemberNames = ["Yamin Khan","Sanal Nazir","Al Mamun","Mofikul Islam","Habib Ullah","Iqbal Hossain","Shaha Alam","Ali Hossain"];
-var allMemberNamesBN = {"Yamin Khan":"ইয়ামিন খান","Sanal Nazir":"সানাল নাজির","Al Mamun":"আল মামুন","Mofikul Islam":"মফিকুল ইসলাম","Habib Ullah":"হাবিব উল্লাহ","Iqbal Hossain":"ইকবাল হোসাইন","Shaha Alam":"শাহা আলম","Ali Hossain":"আলী হোসাইন"};
-var decMessagesAuto = [];
-var decIndex2 = 0;
-function getMonthLabel(offset){
-  var d = new Date();
-  d.setMonth(d.getMonth() + offset);
-  var mName = monthNamesBN[d.getMonth()];
-  var yBN = String(d.getFullYear()).replace(/[0-9]/g, function(ch){ return "০১২৩৪৫৬৭৮৯"[ch]; });
-  return mName + " " + yBN;
-}
-function getPaidNamesForMonth(monthLabel){
-  var paid = [];
-  for(var k=0;k<pendings.length;k++){
-    var p = pendings[k];
-    if(p.status === 'Approved' && p.month === monthLabel){
-      if(paid.indexOf(p.name) === -1) paid.push(p.name);
-    }
+// ===== নতুন টিকার লজিক - Google Sheet / members থেকে =====
+var dhMonthNames = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+var dhCurrentMonth = "ডিসেম্বর";
+var dhPi=0, dhUi=0;
+var dhBNMap = {"Yamin Khan":"ইয়ামিন খান","Sanal Nazir":"সানাল নাজির","Al Mamun":"আল মামুন","Mofikul Islam":"মফিকুল ইসলাম","Habib Ullah":"হাবিব উল্লাহ","Iqbal Hossain":"ইকবাল হোসাইন","Shaha Alam":"শাহা আলম","Ali Hossain":"আলী হোসাইন"};
+function dhToBn2(n){ return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[d];}); }
+function dhFormat2(n){ if(n>=1000) return dhToBn2(Math.floor(n/1000))+" হাজার"; return dhToBn2(n); }
+// এই ফাংশনটা তোমার Sheet অনুযায়ী হিসাব করে - ডিসেম্বরে ডেমো ডাটা, বাকি মাস members history থেকে
+function dhGetDataForMonth(monthName){
+  // ডিসেম্বর ২০২৬ - তুমি চাইলে এখানে সংখ্যা বদলায় দিও
+  if(monthName==="ডিসেম্বর"){
+    return {target:40000, paid:20000, paidNames:["১ ইয়ামিন খান","২ হাবিব উল্লাহ","৩ সানাল নাজির","৪ ইকবাল হোসাইন"], unpaidNames:["৫ শাহা আলম","৬ আলী হোসাইন","৭ আল মামুন","৮ মফিকুল ইসলাম"]};
   }
-  return paid;
+  // বাকি মাস - members history থেকে অটো
+  var paidNames=[], unpaidNames=[], paidCount=0;
+  members.forEach(function(m, idx){
+    var found=null;
+    for(var i=0;i<m.history.length;i++){ if(m.history[i][0].indexOf(monthName)===0){ found=m.history[i]; break; } }
+    if(found && found[2]==="পরিশোধিত"){ paidNames.push((idx+1)+" "+(dhBNMap[m.name]||m.name)); paidCount++; }
+    else if(found && found[2]==="বকেয়া"){ unpaidNames.push((idx+1)+" "+(dhBNMap[m.name]||m.name)); }
+  });
+  if(paidNames.length===0) paidNames=["- কেউ জমা দেয়নি"];
+  if(unpaidNames.length===0) unpaidNames=["- সবাই জমা দিয়েছে"];
+  return {target:40000, paid:paidCount*5000, paidNames:paidNames, unpaidNames:unpaidNames};
 }
-function buildAutoRotator(){
-  var curLabel = getMonthLabel(0);
-  var prevLabel = getMonthLabel(-1);
-  var curPaid = getPaidNamesForMonth(curLabel);
-  var curDue = [];
-  for(var i=0;i<allMemberNames.length;i++){ if(curPaid.indexOf(allMemberNames[i]) === -1) curDue.push(allMemberNames[i]); }
-  var prevPaid = getPaidNamesForMonth(prevLabel);
-  var prevDue = [];
-  for(var j=0;j<allMemberNames.length;j++){ if(prevPaid.indexOf(allMemberNames[j]) === -1) prevDue.push(allMemberNames[j]); }
-  decMessagesAuto = [];
-  decMessagesAuto.push("📅 " + curLabel + " • মোট লক্ষ্য ৪০,০০০ টাকা - ৮ জন x ৫,০০০");
-  if(curDue.length > 0){
-    decMessagesAuto.push("⚠️ " + curLabel + " বাকি " + (curDue.length * 5000) + " টাকা");
-    for(var b=0;b<curDue.length;b++){ decMessagesAuto.push("🔴 " + curLabel + " দেয়নি: " + (allMemberNamesBN[curDue[b]] || curDue[b]) + " - ৫,০০০ বাকি"); }
-  } else {
-    decMessagesAuto.push("✅ " + curLabel + " - সবাই জমা দিয়েছে 🎉");
-  }
-  if(prevDue.length > 0){
-    decMessagesAuto.push("⚠️ " + prevLabel + " বাকি যারা দেয়নি");
-    for(var c=0;c<prevDue.length;c++){ decMessagesAuto.push("🔴 " + prevLabel + " দেয়নি: " + (allMemberNamesBN[prevDue[c]] || prevDue[c]) + " - ৫,০০০ বাকি"); }
-  } else {
-    decMessagesAuto.push("✅ " + prevLabel + " - সবাই জমা দিয়েছে 🎉");
-  }
-  var el0 = document.getElementById('decRotatorText');
-  if(el0){ el0.textContent = decMessagesAuto[0]; }
-  decIndex2 = 0;
+function dhUpdateTicker(){
+  var d = dhGetDataForMonth(dhCurrentMonth);
+  document.getElementById('dhMonthName').textContent = dhCurrentMonth;
+  document.getElementById('dhTarget').textContent = dhFormat2(d.target);
+  document.getElementById('dhPaid').textContent = dhFormat2(d.paid);
+  var p = d.target? Math.round(d.paid/d.target*100):0;
+  document.getElementById('dhBar').style.width = p+"%";
+  document.getElementById('dhPercent').textContent = dhToBn2(p)+"% সম্পন্ন";
+  dhPi=0; dhUi=0;
+  document.getElementById('dhPaidName').textContent = d.paidNames[0];
+  document.getElementById('dhUnpaidName').textContent = d.unpaidNames[0];
+  document.querySelectorAll('#dhMonths span').forEach(function(s){ s.classList.toggle('active', s.textContent===dhCurrentMonth); });
 }
-function rotateDecTextAuto(){
-  var el = document.getElementById('decRotatorText');
-  if(!el) return;
-  el.classList.add('hide');
+function dhRotateNames(){
+  var d = dhGetDataForMonth(dhCurrentMonth);
+  var pEl=document.getElementById('dhPaidName'), uEl=document.getElementById('dhUnpaidName');
+  pEl.style.opacity=0; uEl.style.opacity=0;
   setTimeout(function(){
-    decIndex2 = decIndex2 + 1;
-    if(decIndex2 >= decMessagesAuto.length){ decIndex2 = 0; }
-    el.textContent = decMessagesAuto[decIndex2];
-    el.classList.remove('hide');
-  }, 500);
+    pEl.textContent = d.paidNames[dhPi % d.paidNames.length];
+    uEl.textContent = d.unpaidNames[dhUi % d.unpaidNames.length];
+    pEl.style.opacity=1; uEl.style.opacity=1;
+    dhPi++; dhUi++;
+  },400);
 }
-buildAutoRotator();
-setInterval(rotateDecTextAuto, 3000);
-setTimeout(buildAutoRotator, 2000);
-setInterval(buildAutoRotator, 5000);
-
-
+document.getElementById('dhMonths').innerHTML = dhMonthNames.map(function(m){ return `<span onclick="event.stopPropagation();dhCurrentMonth='${m}';dhUpdateTicker();document.getElementById('dhMonths').classList.remove('show')">${m}</span>`; }).join('');
+document.addEventListener('click', function(e){ if(!e.target.closest('.dh-red')){ var mm=document.getElementById('dhMonths'); if(mm) mm.classList.remove('show'); } });
+dhUpdateTicker();
+setInterval(dhRotateNames, 4000);
 </script>
 </body>
 </html>
