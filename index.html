@@ -147,10 +147,10 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
   <div class="dh-box dh-orange">
     <b>🎯 লক্ষ্যমাত্রা <span id="dhTarget">৪০ হাজার</span></b>
     <div class="dh-progress"><i id="dhBar"></i></div>
-    <small id="dhPercent">৮৮% সম্পন্ন</small>
+    <small id="dhPercent">৬৩% সম্পন্ন</small>
   </div>
   <div class="dh-box dh-green">
-    <b>💰 জমা হয়েছে <span id="dhPaid">৩৫ হাজার</span></b>
+    <b>💰 জমা হয়েছে <span id="dhPaid">২৫ হাজার</span></b>
     <small></small>
   </div>
   <div class="dh-box dh-blue">
@@ -166,7 +166,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div id="home" class="page active">
 <div class="flex">
 <div class="card">
-<div class="home-head"><h3>সদস্যদের পেমেন্ট অবস্থা - ৮ জন</h3><span class="due-pill">● মোট বকেয়া ৪৫,০০০ টাকা</span></div>
+<div class="home-head"><h3>সদস্যদের পেমেন্ট অবস্থা - ৮ জন</h3><span class="due-pill">● মোট বকেয়া ৫৫,০০০ টাকা</span></div>
 <div class="month-line">মাসের বিস্তারিত ∨ ডিসেম্বর ২০২৬ ∨</div>
   <div id="homeList"></div>
 <button class="btn" style="margin-top:10px" onclick="openDeposit()">💰 টাকা জমা দিলাম</button>
@@ -174,8 +174,8 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:16px">
 <div class="bluebox"><div style="display:flex;gap:12px">
-<div class="mini" style="flex:1"><div class="ic">💳</div><div style="font-size:13px">মোট তহবিল</div><div class="stat" id="totalFundHome">৯,৫৫,০০০ টাকা</div><div class="muted" id="totalFundHomeSub">৬ জন × ১,২৫,০০০ + ১ জন × ১,১৫,০০০ + ১ জন × ৯০,০০০</div></div>
-<div class="mini" style="flex:1"><div class="ic">👥</div><div style="font-size:13px">মোট বকেয়া</div><div class="stat" style="color:#dc2626">৪৫,০০০ টাকা</div><div class="muted">আল মামুন ৩৫,০০০ + মফিকুল ১০,০০০</div></div>
+<div class="mini" style="flex:1"><div class="ic">💳</div><div style="font-size:13px">মোট তহবিল</div><div class="stat" id="totalFundHome">৯,০৫,০০০ টাকা</div><div class="muted" id="totalFundHomeSub">৪ জন × ১,২০,০০০ + ২ জন × ১,১৫,০০০ + ১ জন × ১,১০,০০০ + ১ জন × ৮৫,০০০</div></div>
+<div class="mini" style="flex:1"><div class="ic">👥</div><div style="font-size:13px">মোট বকেয়া</div><div class="stat" style="color:#dc2626">৫৫,০০০ টাকা</div><div class="muted">মামুন ৩৫,০০০ + মফিকুল ১০,০০০ + হাবিব ৫,০০০ + ইকবাল ৫,০০০</div></div>
 <div class="mini" style="flex:1"><div class="ic">👥</div><div style="font-size:13px">মোট সদস্য</div><div class="stat">৮ জন</div></div>
 </div></div>
 <div class="bluebox">
@@ -187,21 +187,21 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 </div>
 </div>
 </div>
-<div style="text-align:center;font-size:12px;color:#64748b;margin-top:14px">© ২০২৫ ধলেশ্বরী সমিতি • সংস্করণ ২.৭ - Live Hisab Auto</div>
+<div style="text-align:center;font-size:12px;color:#64748b;margin-top:14px">© ২০২৫ ধলেশ্বরী সমিতি • সংস্করণ ২.৮ - Live Hisab Auto Final</div>
 </div>
 <div id="members" class="page">
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 style="margin:0">সদস্য তালিকা - ৮ জন</h2><div style="display:flex;gap:10px"><input id="search" placeholder="🔍 সদস্য খুঁজুন..." oninput="filterM()" style="width:200px;margin:0"><button class="btn2">+ নতুন সদস্য</button></div></div><p class="muted" style="margin-top:8px">👆 যেকোনো সদস্যের নামে / কার্ডে প্রেস করলে তার প্রোফাইল খুলে যাবে • 🔴 লাল = বকেয়া আছে</p></div>
 <div class="grid" id="memberGrid"></div>
 </div>
 <div id="hisab" class="page">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px"><div><h2 style="margin:0">হিসাব - মাসিক হিসাব</h2><div class="muted">জানুয়ারি ২০২৫ - ডিসেম্বর ২০২৬ পর্যন্ত হিসাব</div></div><button class="btn2" onclick="openDeposit()">+ নতুন এন্ট্রি যোগ করুন</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px"><div><h2 style="margin:0">হিসাব - মাসিক হিসাব</h2><div class="muted">জানুয়ারি ২০২৫ - ডিসেম্বর ২০২৬ পর্যন্ত হিসাব • প্রতি মাস ৫,০০০ টাকা</div></div><button class="btn2" onclick="openDeposit()">+ নতুন এন্ট্রি যোগ করুন</button></div>
 <div class="flex" style="margin-bottom:18px">
-<div class="card" style="margin-bottom:0"><div style="display:flex;justify-content:space-between"><div><div class="muted">মোট তহবিল (৮ জন)</div><div style="font-size:26px;font-weight:800" id="totalFundHisab">৯,৫৫,০০০ টাকা</div><div class="muted" id="totalFundHisabSub">৬ জন × ১,২৫,০০০ + ১ জন × ১,১৫,০০০ + ১ জন × ৯০,০০০</div></div><div style="font-size:32px">💰</div></div></div>
-<div class="card" style="margin-bottom:0"><div style="display:flex;justify-content:space-between"><div><div class="muted">মোট বকেয়া</div><div style="font-size:26px;font-weight:800;color:#dc2626">৪৫,০০০ টাকা</div><div class="muted">আল মামুন ৩৫,০০০ + মফিকুল ১০,০০০</div></div><div style="font-size:32px">⚠️</div></div></div>
+<div class="card" style="margin-bottom:0"><div style="display:flex;justify-content:space-between"><div><div class="muted">মোট তহবিল (৮ জন)</div><div style="font-size:26px;font-weight:800" id="totalFundHisab">৯,০৫,০০০ টাকা</div><div class="muted" id="totalFundHisabSub">৪ জন × ১,২০,০০০ + ২ জন × ১,১৫,০০০ + ১ জন × ১,১০,০০০ + ১ জন × ৮৫,০০০</div></div><div style="font-size:32px">💰</div></div></div>
+<div class="card" style="margin-bottom:0"><div style="display:flex;justify-content:space-between"><div><div class="muted">মোট বকেয়া</div><div style="font-size:26px;font-weight:800;color:#dc2626">৫৫,০০০ টাকা</div><div class="muted">মামুন ৩৫,০০০ + মফিকুল ১০,০০০ + হাবিব ৫,০০০ + ইকবাল ৫,০০০</div></div><div style="font-size:32px">⚠️</div></div></div>
 <div class="card" style="margin-bottom:0"><div style="display:flex;justify-content:space-between"><div><div class="muted">পেন্ডিং জমা</div><div style="font-size:26px;font-weight:800;color:#d97706" id="pendingCount">০ টি</div><div class="muted">একাউন্টেন্ট Approve এর অপেক্ষায়</div></div><div style="font-size:32px">⏳</div></div></div>
 </div>
-<div class="card"><h3>👥 জন প্রতি মোট হিসাব - নামে প্রেস করলে প্রোফাইল খুলবে</h3><p class="muted">সবাই জানুয়ারি ২০২৫: ১০,০০০ দিয়ে শুরু • ৬ জন ডিসেম্বর ২০২৬ পর্যন্ত পরিশোধিত, মফিকুল জুন-জুলাই বকেয়া, আল মামুন জুন-ডিসেম্বর বকেয়া + নতুন Approved জমা লাইভ যোগ হবে</p><div style="overflow-x:auto"><table style="margin-top:10px" id="hisabTable"></table></div><div id="hisabCards" class="hisab-card"></div></div>
-<div class="card"><h3>📊 মাসিক সঞ্চয় বৃদ্ধি</h3><div class="chart"><div class="bar" style="height:20%">10k</div><div class="bar" style="height:30%">25k</div><div class="bar" style="height:40%">40k</div><div class="bar" style="height:55%">60k</div><div class="bar" style="height:70%">85k</div><div class="bar" style="height:100%">125k</div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-top:6px"><span>জানু ২০২৫</span><span>জুন ২০২৫</span><span>ডিসে ২০২৫</span><span>মে ২০২৬</span><span>সেপ্টে ২০২৬</span><span>ডিসে ২০২৬</span></div></div>
+<div class="card"><h3>👥 জন প্রতি মোট হিসাব - নামে প্রেস করলে প্রোফাইল খুলবে</h3><p class="muted">প্রতি মাস ৫,০০০ টাকা • জানু ২০২৫ + ফেব্রু ২০২৫ = ১০,০০০ (অগ্রিম না) • ৪ জন ডিসে ২০২৬ পর্যন্ত পরিশোধিত, মফিকুল জুন-জুলাই বকেয়া, হাবিব + ইকবাল ডিসে বকেয়া, মামুন জুন-ডিসে বকেয়া</p><div style="overflow-x:auto"><table style="margin-top:10px" id="hisabTable"></table></div><div id="hisabCards" class="hisab-card"></div></div>
+<div class="card"><h3>📊 মাসিক সঞ্চয় বৃদ্ধি</h3><div class="chart"><div class="bar" style="height:20%">10k</div><div class="bar" style="height:30%">25k</div><div class="bar" style="height:40%">40k</div><div class="bar" style="height:55%">60k</div><div class="bar" style="height:70%">85k</div><div class="bar" style="height:100%">120k</div></div><div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-top:6px"><span>জানু ২০২৫</span><span>জুন ২০২৫</span><span>ডিসে ২০২৫</span><span>মে ২০২৬</span><span>সেপ্টে ২০২৬</span><span>ডিসে ২০২৬</span></div></div>
 </div>
 <div id="profile" class="page">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="backbtn" onclick="show('members',document.getElementById('nav-members'))">← সদস্য তালিকায় ফিরুন</button><h2 style="margin:0">প্রোফাইল</h2></div><span class="pill blue" id="pStatus">সদস্য • সক্রিয়</span></div>
@@ -209,7 +209,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="flex">
 <div style="flex:1.6;display:flex;flex-direction:column;gap:16px">
 <div class="card profile-head"><div class="avatar" id="pAvatar" style="width:72px;height:72px;font-size:26px">Y</div><div class="p-info"><b id="pName">Yamin Khan</b><div class="muted" id="pPhone">📞 01919191104</div><div class="muted" id="pJoin">📅 সদস্য হয়েছেন: ১ জানুয়ারি ২০২৫</div></div><div class="p-btn"><label class="btn2" style="cursor:pointer">📷 ছবি বদলান<input type="file" accept="image/*" style="display:none" onchange="changePhoto(this)"></label></div></div>
-<div class="card"><h3>আমার তথ্য</h3><div class="row"><span>💰 মোট পরিশোধ</span><b style="color:#16a34a" id="pPaid">৳১,২৫,০০০</b></div><div class="row"><span>⚠️ মোট বকেয়া</span><b style="color:#dc2626" id="pDue">৳০</b></div><div class="row"><span>📅 মোট মাস</span><b id="pMonths">২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)</b></div><div class="row"><span>📅 মাসিক চাঁদা</span><b>৳৫,০০০</b></div><div id="pDueBox"></div></div>
+<div class="card"><h3>আমার তথ্য</h3><div class="row"><span>💰 মোট পরিশোধ</span><b style="color:#16a34a" id="pPaid">৳১,২০,০০০</b></div><div class="row"><span>⚠️ মোট বকেয়া</span><b style="color:#dc2626" id="pDue">৳০</b></div><div class="row"><span>📅 মোট মাস</span><b id="pMonths">২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)</b></div><div class="row"><span>📅 মাসিক চাঁদা</span><b>৳৫,০০০</b></div><div id="pDueBox"></div></div>
 <div class="card" id="t1"><h3>পেমেন্ট হিস্ট্রি - পুরা বিস্তারিত</h3><div id="pHistory" style="max-height:400px;overflow:auto"></div></div>
 <div class="card" id="t2" style="display:none"><h3>আমার রিসিপ্ট</h3><div id="pReceipt"><div class="muted">এখনো কোনো রিসিপ্ট আপলোড হয় নাই।</div></div><br><input type="file" accept="image/*" style="display:none" id="profileReceiptFile" onchange="uploadProfileReceipt(this)"><button class="btn2" onclick="document.getElementById('profileReceiptFile').click()">+ রসিদ আপলোড করুন</button></div>
 <div class="card" id="t3" style="display:none"><h3>সেটিংস / ছবি</h3><p class="muted">নিজের ছবি আপলোড করুন, প্রোফাইলে দেখা যাবে - সবাই দেখবে</p><br><label>নাম</label><input id="pNameInput" value="Yamin Khan"><label>মোবাইল</label><input id="pPhoneInput" value="01919191104"><br><br><label class="btn2" style="display:block;text-align:center;cursor:pointer">📷 প্রোফাইল ছবি আপলোড করুন<input type="file" accept="image/*" style="display:none" onchange="changePhoto(this)"></label><br><button class="btn">সেভ করুন</button></div>
@@ -256,26 +256,29 @@ function formatDate(d){
   return s;
 }
 function buildHistory(untilMonth, withDue){
-  let all=["জানুয়ারি ২০২৫","ফেব্রুয়ারি ২০২৫","মার্চ ২০২৫","এপ্রিল ২০২৫","মে ২০২৫","জুন ২০২৫","জুলাই ২০২৫","আগস্ট ২০২৫","সেপ্টেম্বর ২০২৫","অক্টোবর ২০২৫","নভেম্বর ২০২৫","ডিসেম্বর ২০২৫","জানুয়ারি ২০২৬","ফেব্রুয়ারি ২০২৬","মার্চ ২০২৬","এপ্রিল ২০২৬","মে ২০২৬","জুন ২০২৬","জুলাই ২০২৬","আগস্ট ২০২৬","সেপ্টেম্বর ২০২৬","অক্টোবর ২০২৬","নভেম্বর ২০২৬"];
-  let h = all.slice(0,untilMonth).map((m,i)=>[m, i==0?"১০,০০০":"৫,০০০", "পরিশোধিত"]);
+  let all=["জানুয়ারি ২০২৫","ফেব্রুয়ারি ২০২৫","মার্চ ২০২৫","এপ্রিল ২০২৫","মে ২০২৫","জুন ২০২৫","জুলাই ২০২৫","আগস্ট ২০২৫","সেপ্টেম্বর ২০২৫","অক্টোবর ২০২৫","নভেম্বর ২০২৫","ডিসেম্বর ২০২৫","জানুয়ারি ২০২৬","ফেব্রুয়ারি ২০২৬","মার্চ ২০২৬","এপ্রিল ২০২৬","মে ২০২৬","জুন ২০২৬","জুলাই ২০২৬","আগস্ট ২০২৬","সেপ্টেম্বর ২০২৬","অক্টোবর ২০২৬","নভেম্বর ২০২৬","ডিসেম্বর ২০২৬"];
+  let h = all.slice(0,untilMonth).map((m,i)=>[m, "৫,০০০", "পরিশোধিত"]);
   if(withDue){ h.push(["অক্টোবর ২০২৬","৫,০০০","বকেয়া"],["নভেম্বর ২০২৬","৫,০০০","বকেয়া"]); }
   return h;
 }
-const histNov = buildHistory(23,false);
-histNov.push(["ডিসেম্বর ২০২৬","৫,০০০","পরিশোধিত"]);
+const histFull = buildHistory(24,false);
+const histHabib = buildHistory(23,false);
+histHabib.push(["ডিসেম্বর ২০২৬","৫,০০০","বকেয়া"]);
+const histIqbal = buildHistory(23,false);
+histIqbal.push(["ডিসেম্বর ২০২৬","৫,০০০","বকেয়া"]);
 const histMofikul = buildHistory(17,false);
 histMofikul.push(["জুন ২০২৬","৫,০০০","বকেয়া"],["জুলাই ২০২৬","৫,০০০","বকেয়া"],["আগস্ট ২০২৬","৫,০০০","পরিশোধিত"],["সেপ্টেম্বর ২০২৬","৫,০০০","পরিশোধিত"],["অক্টোবর ২০২৬","৫,০০০","পরিশোধিত"],["নভেম্বর ২০২৬","৫,০০০","পরিশোধিত"],["ডিসেম্বর ২০২৬","৫,০০০","পরিশোধিত"]);
-const histMay = buildHistory(17,false);
-histMay.push(["জুন ২০২৬","৫,০০০","বকেয়া"],["জুলাই ২০২৬","৫,০০০","বকেয়া"],["আগস্ট ২০২৬","৫,০০০","বকেয়া"],["সেপ্টেম্বর ২০২৬","৫,০০০","বকেয়া"],["অক্টোবর ২০২৬","৫,০০০","বকেয়া"],["নভেম্বর ২০২৬","৫,০০০","বকেয়া"],["ডিসেম্বর ২০২৬","৫,০০০","বকেয়া"]);
+const histMamun = buildHistory(17,false);
+histMamun.push(["জুন ২০২৬","৫,০০০","বকেয়া"],["জুলাই ২০২৬","৫,০০০","বকেয়া"],["আগস্ট ২০২৬","৫,০০০","বকেয়া"],["সেপ্টেম্বর ২০২৬","৫,০০০","বকেয়া"],["অক্টোবর ২০২৬","৫,০০০","বকেয়া"],["নভেম্বর ২০২৬","৫,০০০","বকেয়া"],["ডিসেম্বর ২০২৬","৫,০০০","বকেয়া"]);
 const members=[
-{name:"Yamin Khan",bn:"ইয়ামিন খান",phone:"01919191104",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"",init:"Y",paid:"১,২৫,০০০",due:"০",history:histNov,photo:"",months:"২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)",extra:"১০,০০০ + ২৩ × ৫,০০০",basePaid:125000,baseHistory:JSON.parse(JSON.stringify(histNov))},
-{name:"Sanal Nazir",bn:"সানাল নাজির",phone:"+8801762445898",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"pink",init:"S",paid:"১,২৫,০০০",due:"০",history:histNov,photo:"",months:"২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)",extra:"১০,০০০ + ২৩ × ৫,০০০",basePaid:125000,baseHistory:JSON.parse(JSON.stringify(histNov))},
-{name:"Al Mamun",bn:"আল মামুন",phone:"+6580293509",join:"১ জানুয়ারি ২০২৫",status:"Due",cls:"greenbg",init:"A",paid:"৯০,০০০",due:"৩৫,০০০",history:histMay,photo:"",months:"১৭ মাস (জানু ২০২৫ - মে ২০২৬) + ৭ মাস বকেয়া",extra:"১০,০০০ + ১৬ × ৫,০০০",basePaid:90000,baseHistory:JSON.parse(JSON.stringify(histMay))},
-{name:"Mofikul Islam",bn:"মফিকুল ইসলাম",phone:"+8801309937647",join:"১ জানুয়ারি ২০২৫",status:"Due",cls:"orange",init:"M",paid:"১,১৫,০০০",due:"১০,০০০",history:histMofikul,photo:"",months:"২২ মাস (জানু ২০২৫ - মে ২০২৬ + আগস্ট-ডিসে ২০২৬) + ২ মাস বকেয়া",extra:"১০,০০০ + ২১ × ৫,০০০",basePaid:115000,baseHistory:JSON.parse(JSON.stringify(histMofikul))},
-{name:"Habib Ullah",bn:"হাবিব উল্লাহ",phone:"+6588450689",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"purple",init:"H",paid:"১,২৫,০০০",due:"০",history:histNov,photo:"",months:"২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)",extra:"১০,০০০ + ২৩ × ৫,০০০",basePaid:125000,baseHistory:JSON.parse(JSON.stringify(histNov))},
-{name:"Iqbal Hossain",bn:"ইকবাল হোসাইন",phone:"+8801949685101",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"teal",init:"I",paid:"১,২৫,০০০",due:"০",history:histNov,photo:"",months:"২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)",extra:"১০,০০০ + ২৩ × ৫,০০০",basePaid:125000,baseHistory:JSON.parse(JSON.stringify(histNov))},
-{name:"Shaha Alam",bn:"শাহা আলম",phone:"+96596672701",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"rose",init:"S",paid:"১,২৫,০০০",due:"০",history:histNov,photo:"",months:"২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)",extra:"১০,০০০ + ২৩ × ৫,০০০",basePaid:125000,baseHistory:JSON.parse(JSON.stringify(histNov))},
-{name:"Ali Hossain",bn:"আলি হোসাইন",phone:"+6582633519",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"sky",init:"A",paid:"১,২৫,০০০",due:"০",history:histNov,photo:"",months:"২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)",extra:"১০,০০০ + ২৩ × ৫,০০০",basePaid:125000,baseHistory:JSON.parse(JSON.stringify(histNov))}
+{name:"Yamin Khan",bn:"ইয়ামিন খান",phone:"01919191104",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"",init:"Y",paid:"১,২০,০০০",due:"০",history:histFull,photo:"",months:"২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)",extra:"২৪ × ৫,০০০",basePaid:120000,baseHistory:JSON.parse(JSON.stringify(histFull))},
+{name:"Sanal Nazir",bn:"সানাল নাজির",phone:"+8801762445898",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"pink",init:"S",paid:"১,২০,০০০",due:"০",history:histFull,photo:"",months:"২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)",extra:"২৪ × ৫,০০০",basePaid:120000,baseHistory:JSON.parse(JSON.stringify(histFull))},
+{name:"Al Mamun",bn:"আল মামুন",phone:"+6580293509",join:"১ জানুয়ারি ২০২৫",status:"Due",cls:"greenbg",init:"A",paid:"৮৫,০০০",due:"৩৫,০০০",history:histMamun,photo:"",months:"১৭ মাস (জানু ২০২৫ - মে ২০২৬) + ৭ মাস বকেয়া",extra:"১৭ × ৫,০০০",basePaid:85000,baseHistory:JSON.parse(JSON.stringify(histMamun))},
+{name:"Mofikul Islam",bn:"মফিকুল ইসলাম",phone:"+8801309937647",join:"১ জানুয়ারি ২০২৫",status:"Due",cls:"orange",init:"M",paid:"১,১০,০০০",due:"১০,০০০",history:histMofikul,photo:"",months:"২২ মাস + ২ মাস বকেয়া (জুন-জুলাই)",extra:"২২ × ৫,০০০",basePaid:110000,baseHistory:JSON.parse(JSON.stringify(histMofikul))},
+{name:"Habib Ullah",bn:"হাবিব উল্লাহ",phone:"+6588450689",join:"১ জানুয়ারি ২০২৫",status:"Due",cls:"purple",init:"H",paid:"১,১৫,০০০",due:"৫,০০০",history:histHabib,photo:"",months:"২৩ মাস (জানু ২০২৫ - নভে ২০২৬) + ১ মাস বকেয়া",extra:"২৩ × ৫,০০০",basePaid:115000,baseHistory:JSON.parse(JSON.stringify(histHabib))},
+{name:"Iqbal Hossain",bn:"ইকবাল হোসাইন",phone:"+8801949685101",join:"১ জানুয়ারি ২০২৫",status:"Due",cls:"teal",init:"I",paid:"১,১৫,০০০",due:"৫,০০০",history:histIqbal,photo:"",months:"২৩ মাস (জানু ২০২৫ - নভে ২০২৬) + ১ মাস বকেয়া",extra:"২৩ × ৫,০০০",basePaid:115000,baseHistory:JSON.parse(JSON.stringify(histIqbal))},
+{name:"Shaha Alam",bn:"শাহা আলম",phone:"+96596672701",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"rose",init:"S",paid:"১,২০,০০০",due:"০",history:histFull,photo:"",months:"২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)",extra:"২৪ × ৫,০০০",basePaid:120000,baseHistory:JSON.parse(JSON.stringify(histFull))},
+{name:"Ali Hossain",bn:"আলি হোসাইন",phone:"+6582633519",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"sky",init:"A",paid:"১,২০,০০০",due:"০",history:histFull,photo:"",months:"২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)",extra:"২৪ × ৫,০০০",basePaid:120000,baseHistory:JSON.parse(JSON.stringify(histFull))}
 ];
 let pendings=[]; let receipts=[]; let currentIndex=0;
 function avatarHTML(m){ if(m.photo) return `<img src="${m.photo}" onerror="this.parentElement.textContent='${m.init}'">`; return m.init; }
@@ -317,12 +320,12 @@ function recalcFromApproved(){
       if(!already) mem.history.push([p.month, toBN(amt), 'পরিশোধিত', p.row]);
     }
   });
-  var baseTotal = 955000;
+  var baseTotal = 905000;
   var newTotal = baseTotal + totalApproved;
   var el1=document.getElementById('totalFundHome'); if(el1) el1.textContent = toBN(newTotal)+' টাকা';
   var el2=document.getElementById('totalFundHisab'); if(el2) el2.textContent = toBN(newTotal)+' টাকা';
-  var sub1=document.getElementById('totalFundHomeSub'); if(sub1) sub1.textContent = totalApproved>0 ? 'আগের ৯,৫৫,০০০ + নতুন Approved '+toBN(totalApproved) : '৬ জন × ১,২৫,০০০ + ১ জন × ১,১৫,০০০ + ১ জন × ৯০,০০০';
-  var sub2=document.getElementById('totalFundHisabSub'); if(sub2) sub2.textContent = totalApproved>0 ? 'আগের ৯,৫৫,০০০ + নতুন Approved '+toBN(totalApproved) : '৬ জন × ১,২৫,০০০ + ১ জন × ১,১৫,০০০ + ১ জন × ৯০,০০০';
+  var sub1=document.getElementById('totalFundHomeSub'); if(sub1) sub1.textContent = totalApproved>0 ? 'আগের ৯,০৫,০০০ + নতুন Approved '+toBN(totalApproved) : '৪ জন × ১,২০,০০০ + ২ জন × ১,১৫,০০০ + ১ জন × ১,১০,০০০ + ১ জন × ৮৫,০০০';
+  var sub2=document.getElementById('totalFundHisabSub'); if(sub2) sub2.textContent = totalApproved>0 ? 'আগের ৯,০৫,০০০ + নতুন Approved '+toBN(totalApproved) : '৪ জন × ১,২০,০০০ + ২ জন × ১,১৫,০০০ + ১ জন × ১,১০,০০০ + ১ জন × ৮৫,০০০';
   renderM(members); renderHome(); renderHisabTable();
   if(document.getElementById('profile').classList.contains('active')){
     openProfile(currentIndex);
@@ -332,8 +335,8 @@ function recalcFromApproved(){
 function renderM(list){document.getElementById('memberGrid').innerHTML=list.map(m=>{let idx=members.indexOf(m);return `<div class="card member" onclick="openProfile(${idx})"><div class="avatar ${m.cls}">${avatarHTML(m)}</div><div class="mname">${m.name}</div><div style="font-size:13px;color:#475569">${m.bn}</div><div class="muted">📞 ${m.phone}</div><div class="muted">যোগদান: ${m.join}</div><br>${statusPill(m)}<div style="font-size:12px;margin-top:6px">মোট জমা: ${m.paid}</div><div class="hint">প্রোফাইল দেখুন →</div></div>`}).join('')}
 function renderHome(){document.getElementById('homeList').innerHTML=members.map((m,i)=>`<div class="row" style="cursor:pointer" onclick="openProfile(${i})"><div style="display:flex;gap:10px;align-items:center;min-width:0"><div class="avatar ${m.cls}">${avatarHTML(m)}</div><div style="min-width:0"><b>${m.name}</b><div class="muted" style="font-size:11px">মোট জমা: ${m.paid}${m.status=='Due'?' • বকেয়া: '+m.due:''}</div></div></div>${statusPill(m)}</div>`).join('')}
 function renderHisabTable(){
-document.getElementById('hisabTable').innerHTML=`<tr><th>সদস্য</th><th>জানু ২০২৫</th><th>বাকি মাস</th><th>মোট জমা</th><th>মোট বকেয়া</th><th>স্ট্যাটাস</th></tr>`+members.map((m,i)=>`<tr style="cursor:pointer" onclick="openProfile(${i})"><td style="color:#1e40af;font-weight:700">${m.name} →</td><td>১০,০০০</td><td>${m.extra}</td><td><b style="color:#16a34a">${m.paid}</b></td><td><b style="color:#dc2626">${m.due}</b></td><td>${statusPill(m)}</td></tr>`).join('');
-document.getElementById('hisabCards').innerHTML=members.map((m,i)=>`<div class="hisab-item" onclick="openProfile(${i})"><div class="h-top"><div class="h-name">${m.name} →</div>${statusPill(m)}</div><div class="h-grid"><div class="h-box"><small>মোট জমা</small><b style="color:#16a34a">${m.paid}</b></div><div class="h-box"><small>মোট বকেয়া</small><b style="color:#dc2626">${m.due}</b></div></div><div class="muted" style="margin-top:8px;text-align:center">জানু ২০২৫: ১০,০০০ • ${m.extra}</div></div>`).join('');
+document.getElementById('hisabTable').innerHTML=`<tr><th>সদস্য</th><th>জানু ২০২৫</th><th>বাকি মাস</th><th>মোট জমা</th><th>মোট বকেয়া</th><th>স্ট্যাটাস</th></tr>`+members.map((m,i)=>`<tr style="cursor:pointer" onclick="openProfile(${i})"><td style="color:#1e40af;font-weight:700">${m.name} →</td><td>৫,০০০</td><td>${m.extra}</td><td><b style="color:#16a34a">${m.paid}</b></td><td><b style="color:#dc2626">${m.due}</b></td><td>${statusPill(m)}</td></tr>`).join('');
+document.getElementById('hisabCards').innerHTML=members.map((m,i)=>`<div class="hisab-item" onclick="openProfile(${i})"><div class="h-top"><div class="h-name">${m.name} →</div>${statusPill(m)}</div><div class="h-grid"><div class="h-box"><small>মোট জমা</small><b style="color:#16a34a">${m.paid}</b></div><div class="h-box"><small>মোট বকেয়া</small><b style="color:#dc2626">${m.due}</b></div></div><div class="muted" style="margin-top:8px;text-align:center">জানু ২০২৫: ৫,০০০ • ${m.extra}</div></div>`).join('');
 }
 function openProfile(idx){
   currentIndex=idx; let m=members[idx];
