@@ -480,6 +480,15 @@ var dhAllData = {
 function dhGetDataForMonth(monthName){
   return dhAllData[monthName] || {target:40000, paid:0, paidNames:["- কোনো ডাটা নাই"], unpaidNames:["- কোনো ডাটা নাই"]};
 }
+var dhPi = 0; var dhUi = 0;
+function dhToBn2(n){
+  var map = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
+  return String(n).replace(/[0-9]/g, function(d){return map[d];});
+}
+function dhFormat2(n){
+  if(n>=1000) return dhToBn2(Math.round(n/1000)) + " হাজার";
+  return dhToBn2(n);
+}
 function dhUpdateTicker(){
   var d = dhGetDataForMonth(dhCurrentMonth);
   document.getElementById('dhMonthName').textContent = dhCurrentMonth;
@@ -503,7 +512,7 @@ function dhRotateNames(){
     pEl.style.opacity=1; uEl.style.opacity=1;
     dhPi++; dhUi++;
   },400);
-} 
+}
 document.getElementById('dhMonths').innerHTML = dhMonthNames.map(function(m){ return `<span onclick="event.stopPropagation();dhCurrentMonth='${m}';dhUpdateTicker();document.getElementById('dhMonths').classList.remove('show')">${m}</span>`; }).join('');
 document.addEventListener('click', function(e){ if(!e.target.closest('.dh-red')){ var mm=document.getElementById('dhMonths'); if(mm) mm.classList.remove('show'); } });
 dhUpdateTicker();
