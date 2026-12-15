@@ -44,7 +44,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .stat{font-size:19px;font-weight:800}.muted{font-size:12px;color:#64748b;font-weight:600}
 .mini{background:#dbeafe;border-radius:10px;padding:14px;text-align:center}
 .mini .ic{font-size:26px}
-/* --- বিস্তারিত বাটন দিয়ে লুকানো - নতুন --- */
 .detail-btn{background:none;border:none;color:#2563eb;font-size:11px;font-weight:700;cursor:pointer;padding:4px 0}
 .breakdown{display:none;margin-top:6px;padding-top:6px;border-top:1px dashed #b6c8e8;font-size:11px;line-height:1.7;color:#334155}
 .breakdown.open{display:block}
@@ -68,6 +67,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .dh-green{background:#16a34a}
 .dh-blue{background:#2563eb}
 .dh-pink{background:#db2777}
+/* --- এক ঘরে ৮ জন - নতুন --- */
+.dh-all{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-top:6px;text-align:left}
+.dh-all span{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
 .dh-progress{height:6px;background:rgba(255,255,255,.4);border-radius:20px;margin-top:8px;overflow:hidden}
 .dh-progress i{display:block;height:100%;background:#fff;width:50%}
 .dh-months{display:none;position:absolute;top:100%;left:0;right:0;z-index:99;background:#fff;color:#222;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.2);padding:8px;grid-template-columns:1fr 1fr;gap:4px}
@@ -157,13 +159,10 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
     <b>💰 জমা হয়েছে <span id="dhPaid">২৫ হাজার</span></b>
     <small></small>
   </div>
-  <div class="dh-box dh-blue">
-    <b>✅ জমা করেছেন:</b>
-    <b class="dh-fade" id="dhPaidName">১ ইয়ামিন খান</b>
-  </div>
-  <div class="dh-box dh-pink">
-    <b>⏰ জমা দেয়নি:</b>
-    <b class="dh-fade" id="dhUnpaidName">৩ আল মামুন</b>
+  <!-- এক ঘরে ৮ জন - নতুন -->
+  <div class="dh-box dh-blue" style="flex:1.8;min-width:220px">
+    <b>👥 সদস্য - ৮ জন</b>
+    <div class="dh-all" id="dhAllNames"></div>
   </div>
 </div>
 <div class="wrap">
@@ -178,7 +177,6 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:16px">
 <div class="bluebox"><div style="display:flex;gap:12px;align-items:flex-start">
-
 <div class="mini" style="flex:1">
   <div class="ic">💰</div>
   <div style="font-size:13px">মোট তহবিল</div>
@@ -191,7 +189,6 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
     ১ জন x ৮৫,০০০
   </div>
 </div>
-
 <div class="mini" style="flex:1">
   <div class="ic">👥</div>
   <div style="font-size:13px">মোট বকেয়া</div>
@@ -204,13 +201,11 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
     ইকবাল ৫,০০০
   </div>
 </div>
-
 <div class="mini" style="flex:1">
   <div class="ic">👤</div>
   <div style="font-size:13px">মোট সদস্য</div>
   <div class="stat">৮ জন</div>
 </div>
-
 </div></div>
 <div class="bluebox">
 <h3 style="text-align:center">রসিদ আপলোড করুন</h3>
@@ -263,7 +258,6 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyMtlVf4t3e2MNMcZdsMCjpLy1OYYVEoRMs7hbliLkghUvn8_v_IvFLXiDYdyi8-6MW/exec";
 const ACCOUNTANT_PASS = "accountant123";
 let isAccountant = sessionStorage.getItem('isAccountant')==='yes';
-// --- বিস্তারিত বাটন ---
 function toggleDetail(btn){
   const box = btn.nextElementSibling;
   box.classList.toggle('open');
@@ -508,7 +502,6 @@ renderM(members);renderHome();renderHisabTable();openProfile(0);show('home',docu
 loadPhotosFromDrive(); loadPendings();
 var dhMonthNames = ["জানুয়ারি ২০২৬","ফেব্রুয়ারি ২০২৬","মার্চ ২০২৬","এপ্রিল ২০২৬","মে ২০২৬","জুন ২০২৬","জুলাই ২০২৬","আগস্ট ২০২৬","সেপ্টেম্বর ২০২৬","অক্টোবর ২০২৬","নভেম্বর ২০২৬","ডিসেম্বর ২০২৬"];
 var dhCurrentMonth = "ডিসেম্বর ২০২৬";
-var dhPi = 0; var dhUi = 0;
 function dhToBn2(n){
   var map = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
   return String(n).replace(/[0-9]/g, function(d){return map[d];});
@@ -531,8 +524,6 @@ function dhGetDataForMonth(monthName){
       unpaidNames.push(num);
     }
   });
-  if(paidNames.length===0) paidNames=["- সবাই জমা দিয়েছে"];
-  if(unpaidNames.length===0) unpaidNames=["- সবাই জমা দিয়েছে"];
   return {target:40000, paid:paid, paidNames:paidNames, unpaidNames:unpaidNames};
 }
 function dhUpdateTicker(){
@@ -543,26 +534,22 @@ function dhUpdateTicker(){
   var p = d.target? Math.round(d.paid/d.target*100):0;
   document.getElementById('dhBar').style.width = p+"%";
   document.getElementById('dhPercent').textContent = dhToBn2(p)+"% সম্পন্ন";
-  dhPi=0; dhUi=0;
-  document.getElementById('dhPaidName').textContent = d.paidNames[0];
-  document.getElementById('dhUnpaidName').textContent = d.unpaidNames[0];
+  // --- এক ঘরে ৮ জন ---
+  var html = "";
+  members.forEach(function(m, idx){
+    var found = null;
+    for(var i=0;i<m.history.length;i++){ if(m.history[i][0]===dhCurrentMonth){ found=m.history[i]; break; } }
+    var isPaid = found && found[2]==='পরিশোধিত';
+    var icon = isPaid ? "✅ " : "⚠️ ";
+    html += '<span>'+icon + dhToBn2(idx+1) + " " + m.bn + '</span>';
+  });
+  var box = document.getElementById('dhAllNames');
+  if(box) box.innerHTML = html;
   document.querySelectorAll('#dhMonths span').forEach(function(s){ s.classList.toggle('active', s.textContent===dhCurrentMonth); });
-}
-function dhRotateNames(){
-  var d = dhGetDataForMonth(dhCurrentMonth);
-  var pEl=document.getElementById('dhPaidName'), uEl=document.getElementById('dhUnpaidName');
-  pEl.style.opacity=0; uEl.style.opacity=0;
-  setTimeout(function(){
-    pEl.textContent = d.paidNames[dhPi % d.paidNames.length];
-    uEl.textContent = d.unpaidNames[dhUi % d.unpaidNames.length];
-    pEl.style.opacity=1; uEl.style.opacity=1;
-    dhPi++; dhUi++;
-  },400);
 }
 document.getElementById('dhMonths').innerHTML = dhMonthNames.map(function(m){ return `<span onclick="event.stopPropagation();dhCurrentMonth='${m}';dhUpdateTicker();document.getElementById('dhMonths').classList.remove('show')">${m}</span>`; }).join('');
 document.addEventListener('click', function(e){ if(!e.target.closest('.dh-red')){ var mm=document.getElementById('dhMonths'); if(mm) mm.classList.remove('show'); } });
 dhUpdateTicker();
-setInterval(dhRotateNames, 4000);
 </script>
 </body>
 </html>
