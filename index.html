@@ -534,15 +534,23 @@ function dhUpdateTicker(){
   var p = d.target? Math.round(d.paid/d.target*100):0;
   document.getElementById('dhBar').style.width = p+"%";
   document.getElementById('dhPercent').textContent = dhToBn2(p)+"% সম্পন্ন";
-  // --- এক ঘরে ৮ জন ---
-  var html = "";
-  members.forEach(function(m, idx){
-    var found = null;
-    for(var i=0;i<m.history.length;i++){ if(m.history[i][0]===dhCurrentMonth){ found=m.history[i]; break; } }
-    var isPaid = found && found[2]==='পরিশোধিত';
-    var icon = isPaid ? "✅ " : "⚠️ ";
-    html += '<span>'+icon + dhToBn2(idx+1) + " " + m.bn + '</span>';
-  });
+// --- এক ঘরে ৮ জন - জমা অনুযায়ী সিরিয়াল ---
+var paidList = [], unpaidList = [];
+members.forEach(function(m){
+  var found = null;
+  for(var i=0;i<m.history.length;i++){ if(m.history[i][0]===dhCurrentMonth){ found=m.history[i]; break; } }
+  var isPaid = found && found[2]==='পরিশোধিত';
+  if(isPaid) paidList.push(m);
+  else unpaidList.push(m);
+});
+// জমা দেওয়ারা আগে, জমা দেয়নিরা পরে
+var ordered = paidList.concat(unpaidList);
+var html = "";
+ordered.forEach(function(m, newIdx){
+  var isPaid = paidList.indexOf(m) !== -1;
+  var icon = isPaid ? "✅ " : "⚠️ ";
+  html += '<span>'+icon + dhToBn2(newIdx+1) + " " + m.bn + '</span>';
+});
   var box = document.getElementById('dhAllNames');
   if(box) box.innerHTML = html;
   document.querySelectorAll('#dhMonths span').forEach(function(s){ s.classList.toggle('active', s.textContent===dhCurrentMonth); });
