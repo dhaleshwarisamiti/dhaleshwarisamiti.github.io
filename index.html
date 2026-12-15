@@ -44,6 +44,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .stat{font-size:19px;font-weight:800}.muted{font-size:12px;color:#64748b;font-weight:600}
 .mini{background:#dbeafe;border-radius:10px;padding:14px;text-align:center}
 .mini .ic{font-size:26px}
+/* --- বিস্তারিত বাটন দিয়ে লুকানো - নতুন --- */
+.detail-btn{background:none;border:none;color:#2563eb;font-size:11px;font-weight:700;cursor:pointer;padding:4px 0}
+.breakdown{display:none;margin-top:6px;padding-top:6px;border-top:1px dashed #b6c8e8;font-size:11px;line-height:1.7;color:#334155}
+.breakdown.open{display:block}
 .chart{height:130px;display:flex;align-items:flex-end;gap:10px;padding:10px 6px 0;border-bottom:1px solid #ddd}.bar{flex:1;background:#3b82f6;border-radius:6px 6px 0 0;display:flex;align-items:flex-start;justify-content:center;color:#fff;font-size:10px;padding-top:6px}
 .backbtn{background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:700}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99;align-items:center;justify-content:center;padding:16px}
@@ -173,10 +177,40 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="card" style="background:#fff7ed;margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3 style="margin:0">⏳ পেন্ডিং জমা - একাউন্টেন্ট Approve করবেন</h3><button id="accBtn" class="btn2" style="background:#1e40af;padding:7px 12px;font-size:13px" onclick="accountantLogin()">🔐 একাউন্টেন্ট লগইন</button></div><div id="pendingList" style="margin-top:10px"><div class="muted">লোড হচ্ছে...</div></div></div>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:16px">
-<div class="bluebox"><div style="display:flex;gap:12px">
-<div class="mini" style="flex:1"><div class="ic">💳</div><div style="font-size:13px">মোট তহবিল</div><div class="stat" id="totalFundHome">৯,০৫,০০০ টাকা</div><div class="muted" id="totalFundHomeSub">৪ জন × ১,২০,০০০ + ২ জন × ১,১৫,০০০ + ১ জন × ১,১০,০০০ + ১ জন × ৮৫,০০০</div></div>
-<div class="mini" style="flex:1"><div class="ic">👥</div><div style="font-size:13px">মোট বকেয়া</div><div class="stat" style="color:#dc2626">৫৫,০০০ টাকা</div><div class="muted">মামুন ৩৫,০০০ + মফিকুল ১০,০০০ + হাবিব ৫,০০০ + ইকবাল ৫,০০০</div></div>
-<div class="mini" style="flex:1"><div class="ic">👥</div><div style="font-size:13px">মোট সদস্য</div><div class="stat">৮ জন</div></div>
+<div class="bluebox"><div style="display:flex;gap:12px;align-items:flex-start">
+
+<div class="mini" style="flex:1">
+  <div class="ic">💰</div>
+  <div style="font-size:13px">মোট তহবিল</div>
+  <div class="stat" id="totalFund">৯০৫,০০০ টাকা</div>
+  <button class="detail-btn" onclick="toggleDetail(this)">বিস্তারিত ▾</button>
+  <div class="breakdown">
+    ৪ জন x ১,২০,০০০<br>
+    ২ জন x ১,১৫,০০০<br>
+    ১ জন x ১,১০,০০০<br>
+    ১ জন x ৮৫,০০০
+  </div>
+</div>
+
+<div class="mini" style="flex:1">
+  <div class="ic">👥</div>
+  <div style="font-size:13px">মোট বকেয়া</div>
+  <div class="stat" id="totalDue">৫৫,০০০ টাকা</div>
+  <button class="detail-btn" onclick="toggleDetail(this)">বিস্তারিত ▾</button>
+  <div class="breakdown">
+    মামুন ৩৫,০০০<br>
+    মফিকুল ১০,০০০<br>
+    হাবিব ৫,০০০<br>
+    ইকবাল ৫,০০০
+  </div>
+</div>
+
+<div class="mini" style="flex:1">
+  <div class="ic">👤</div>
+  <div style="font-size:13px">মোট সদস্য</div>
+  <div class="stat">৮ জন</div>
+</div>
+
 </div></div>
 <div class="bluebox">
 <h3 style="text-align:center">রসিদ আপলোড করুন</h3>
@@ -229,6 +263,12 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyMtlVf4t3e2MNMcZdsMCjpLy1OYYVEoRMs7hbliLkghUvn8_v_IvFLXiDYdyi8-6MW/exec";
 const ACCOUNTANT_PASS = "accountant123";
 let isAccountant = sessionStorage.getItem('isAccountant')==='yes';
+// --- বিস্তারিত বাটন ---
+function toggleDetail(btn){
+  const box = btn.nextElementSibling;
+  box.classList.toggle('open');
+  btn.innerHTML = box.classList.contains('open') ? 'লুকান ▴' : 'বিস্তারিত ▾';
+}
 function goHome(){ show('home', document.getElementById('nav-home')); }
 function toBN(n){
   var s = String(Math.round(n));
