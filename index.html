@@ -220,6 +220,25 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
   <div class="stat">৮ জন</div>
 </div>
 </div></div>
+  <div style="position:relative; width:100%; max-width:700px; margin:10px auto; overflow:hidden; border-radius:12px;">
+  <img id="slideImg" src="slide1.jpg" style="width:100%; height:260px; object-fit:cover; display:block;">
+  <button onclick="prevSlide()" style="position:absolute; left:8px; top:45%; background:rgba(0,0,0,0.5); color:white; border:none; padding:8px 12px; border-radius:50%; font-size:18px;">❮</button>
+  <button onclick="nextSlide()" style="position:absolute; right:8px; top:45%; background:rgba(0,0,0,0.5); color:white; border:none; padding:8px 12px; border-radius:50%; font-size:18px;">❯</button>
+  <div style="text-align:center; position:absolute; bottom:8px; width:100%;">
+    <span onclick="showSlide(0)" style="cursor:pointer; font-size:22px; color:white;">●</span>
+    <span onclick="showSlide(1)" style="cursor:pointer; font-size:22px; color:white;">●</span>
+    <span onclick="showSlide(2)" style="cursor:pointer; font-size:22px; color:white;">●</span>
+    <span onclick="showSlide(3)" style="cursor:pointer; font-size:22px; color:white;">●</span>
+  </div>
+</div>
+<script>
+var slides = ["slide1.jpg.jpeg","slide2.jpg.jpeg","slide3.jpg.jpeg","slide4.jpg.jpeg"];
+var sIndex = 0;
+function showSlide(n){ sIndex = n; document.getElementById('slideImg').src = slides[sIndex]; }
+function nextSlide(){ sIndex = (sIndex+1)%4; showSlide(sIndex); }
+function prevSlide(){ sIndex = (sIndex+3)%4; showSlide(sIndex); }
+setInterval(nextSlide, 3000);
+</script>
 <div class="bluebox">
 <h3 style="text-align:center">রসিদ আপলোড করুন</h3>
 <p class="muted" style="text-align:center">পেমেন্টের রসিদ আপলোড করে জমা নিশ্চিত করুন</p>
