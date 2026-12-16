@@ -569,7 +569,7 @@ ordered.forEach(function(m, newIdx){
 document.getElementById('dhMonths').innerHTML = dhMonthNames.map(function(m){ return `<span onclick="event.stopPropagation();dhCurrentMonth='${m}';dhUpdateTicker();document.getElementById('dhMonths').classList.remove('show')">${m}</span>`; }).join('');
 document.addEventListener('click', function(e){ if(!e.target.closest('.dh-red')){ var mm=document.getElementById('dhMonths'); if(mm) mm.classList.remove('show'); } });
 // ===== নতুন টিকার ২ - ৪টা পাশাপাশি, ঘুরবে না - আমি বসায় দিছি =====
-var manualExpense2 = ১৫৮৫০ টাকা;
+var manualExpense2 = ১৫৬৫০;
 var manualExpenseNote2 = "মিটিং নাস্তা ১৬ ই ডিসেম্বর সুলটান ডাইন";
 function buildTicker2(){
   var totalFund2 = 0;
