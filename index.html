@@ -581,10 +581,10 @@ function buildTicker2Safe(){
     totalFund2 = 940000;
   
     var balance2 = totalFund2 - manualExpense2;
-    var f = document.getElementById('t2Fund'); if(f) f.textContent = "💰 তহবিল: " + dhToBn2(totalFund2);
-    var d = document.getElementById('t2Due'); if(d) d.textContent = "⚠️ বকেয়া: " + dhToBn2(totalDue2);
-    var e = document.getElementById('t2Exp'); if(e) e.textContent = "🧾 খরচ: " + dhToBn2(manualExpense2);
-    var b = document.getElementById('t2Bal'); if(b) b.textContent = "✅ ব্যালেন্স: " + dhToBn2(balance2);
+  var f = document.getElementById('t2Fund'); if(f) f.textContent = "👥 সদস্য: " + dhToBn2(8);
+var d = document.getElementById('t2Due'); if(d) d.textContent = "🧾 খরচ: " + dhToBn2(manualExpense2);
+var e = document.getElementById('t2Exp'); if(e) e.textContent = "✅ বর্তমান তহবিল: " + dhToBn2(balance2);
+var b = document.getElementById('t2Bal'); if(b) b.textContent = "📌 বকেয়া: " + dhToBn2(due2);
   }catch(err){}
 }
 setTimeout(buildTicker2Safe, 800);
