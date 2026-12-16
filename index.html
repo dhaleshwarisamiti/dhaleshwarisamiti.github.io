@@ -587,6 +587,10 @@ function buildTicker2(){
 var _oldRecalc2 = recalcFromApproved;
 recalcFromApproved = function(){ _oldRecalc2(); buildTicker2(); };
 buildTicker2();
+  buildTicker2();
+setTimeout(buildTicker2, 500);
+setTimeout(buildTicker2, 1500);
+dhUpdateTicker();
 dhUpdateTicker();
 </script>
 </body>
