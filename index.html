@@ -576,7 +576,7 @@ function buildTicker2Safe(){
     var totalDue2 = 0;
     for(var i=0;i<members.length;i++){
       totalFund2 += (members[i].paidNum || members[i].basePaid || 0);
-      totalDue2 += (members[i].dueNum !== undefined ? members[i].dueNum : 0);
+     totalDue2 += calcDueFromHistory(members[i].history);
     }
     var balance2 = totalFund2 - manualExpense2;
     var f = document.getElementById('t2Fund'); if(f) f.textContent = "💰 তহবিল: " + dhToBn2(totalFund2);
