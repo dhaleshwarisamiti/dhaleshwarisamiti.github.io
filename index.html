@@ -114,11 +114,14 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .profile-head .p-btn label{width:100%;display:block;text-align:center;padding:12px}
 .profile-head #pAvatar{width:90px!important;height:90px!important;font-size:32px!important}
 }
-/* ===== টিকার ২ - চিকন কালো - আমি বসায় দিছি ===== */
-.ticker2{background:#0f172a;color:#fff;text-align:center;padding:5px 8px;font-size:13px;font-weight:700;min-height:28px;display:flex;align-items:center;justify-content:center}
-.ticker2 span{transition:opacity .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ticker2 span.hide{opacity:0}
-@media(max-width:700px){.ticker2{font-size:12px;padding:4px 6px;min-height:26px}}
+/* ===== নতুন টিকার ২ - ৪টা পাশাপাশি, ঘুরবে না - আমি বসায় দিছি ===== */
+.ticker2{display:flex;gap:4px;padding:6px;background:#f8f9fa}
+.t2-item{flex:1;text-align:center;padding:7px 4px;font-size:13px;font-weight:800;color:#fff;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t2-fund{background:#16a34a}
+.t2-due{background:#e11d2e}
+.t2-exp{background:#9333ea}
+.t2-bal{background:#2563eb}
+@media(max-width:700px){.ticker2{flex-wrap:wrap}.t2-item{flex:1 1 48%;font-size:12px;padding:6px 4px}}
 </style>
 </head>
 <body>
@@ -167,6 +170,13 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
     <b>👥  জমা বিবরণী</b>
     <div class="dh-all" id="dhAllNames"></div>
   </div>
+</div>
+<!-- ===== নতুন টিকার ২ - উপরের টিকারের ঠিক নিচে - আমি বসায় দিছি ===== -->
+<div class="ticker2">
+  <span id="t2Fund" class="t2-item t2-fund">💰 তহবিল লোড...</span>
+  <span id="t2Due" class="t2-item t2-due">⚠️ বকেয়া লোড...</span>
+  <span id="t2Exp" class="t2-item t2-exp">🧾 খরচ লোড...</span>
+  <span id="t2Bal" class="t2-item t2-bal">✅ ব্যালেন্স লোড...</span>
 </div>
 <div class="wrap">
 <div id="home" class="page active">
@@ -558,11 +568,9 @@ ordered.forEach(function(m, newIdx){
 }
 document.getElementById('dhMonths').innerHTML = dhMonthNames.map(function(m){ return `<span onclick="event.stopPropagation();dhCurrentMonth='${m}';dhUpdateTicker();document.getElementById('dhMonths').classList.remove('show')">${m}</span>`; }).join('');
 document.addEventListener('click', function(e){ if(!e.target.closest('.dh-red')){ var mm=document.getElementById('dhMonths'); if(mm) mm.classList.remove('show'); } });
-// ===== টিকার ২ - চিকন কালো - আমি বসায় দিছি =====
+// ===== নতুন টিকার ২ - ৪টা পাশাপাশি, ঘুরবে না - আমি বসায় দিছি =====
 var manualExpense2 = 2000;
 var manualExpenseNote2 = "মিটিং নাস্তা";
-var ticker2Msgs = [];
-var ticker2Idx = 0;
 function buildTicker2(){
   var totalFund2 = 0;
   var totalDue2 = 0;
@@ -571,35 +579,15 @@ function buildTicker2(){
     totalDue2 += (m.dueNum !== undefined ? m.dueNum : calcDueFromHistory(m.history));
   });
   var balance2 = totalFund2 - manualExpense2;
-  ticker2Msgs = [];
-  ticker2Msgs.push("💰 মোট তহবিল: " + dhToBn2(totalFund2) + " টাকা");
-  ticker2Msgs.push("⚠️ মোট বকেয়া: " + dhToBn2(totalDue2) + " টাকা");
-  ticker2Msgs.push("🧾 আনুষাঙ্গিক খরচ: " + dhToBn2(manualExpense2) + " টাকা - " + manualExpenseNote2);
-  ticker2Msgs.push("✅ বর্তমান ব্যালেন্স: " + dhToBn2(balance2) + " টাকা");
-  var el = document.getElementById('ticker2Text');
-  if(el){ el.textContent = ticker2Msgs[0]; }
-  ticker2Idx = 0;
+  var f = document.getElementById('t2Fund'); if(f) f.textContent = "💰 তহবিল: " + dhToBn2(totalFund2);
+  var d = document.getElementById('t2Due'); if(d) d.textContent = "⚠️ বকেয়া: " + dhToBn2(totalDue2);
+  var e = document.getElementById('t2Exp'); if(e) e.textContent = "🧾 খরচ: " + dhToBn2(manualExpense2);
+  var b = document.getElementById('t2Bal'); if(b) b.textContent = "✅ ব্যালেন্স: " + dhToBn2(balance2);
 }
-function rotateTicker2(){
-  var el = document.getElementById('ticker2Text');
-  if(!el || ticker2Msgs.length===0) return;
-  el.classList.add('hide');
-  setTimeout(function(){
-    ticker2Idx = ticker2Idx + 1;
-    if(ticker2Idx >= ticker2Msgs.length){ ticker2Idx = 0; }
-    el.textContent = ticker2Msgs[ticker2Idx];
-    el.classList.remove('hide');
-  }, 400);
-}
-var _oldRecalc = recalcFromApproved;
-recalcFromApproved = function(){
-  _oldRecalc();
-  buildTicker2();
-};
+var _oldRecalc2 = recalcFromApproved;
+recalcFromApproved = function(){ _oldRecalc2(); buildTicker2(); };
 buildTicker2();
-setInterval(rotateTicker2, 3000);
 dhUpdateTicker();
 </script>
-  <div class="ticker2"><span id="ticker2Text">💰 মোট তহবিল লোড হচ্ছে...</span></div>
 </body>
 </html>
