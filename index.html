@@ -569,7 +569,7 @@ ordered.forEach(function(m, newIdx){
 document.getElementById('dhMonths').innerHTML = dhMonthNames.map(function(m){ return `<span onclick="event.stopPropagation();dhCurrentMonth='${m}';dhUpdateTicker();document.getElementById('dhMonths').classList.remove('show')">${m}</span>`; }).join('');
 document.addEventListener('click', function(e){ if(!e.target.closest('.dh-red')){ var mm=document.getElementById('dhMonths'); if(mm) mm.classList.remove('show'); } });
 // ===== টিকার ২ - ১টাই, নিরাপদ =====
-var manualExpense2 = 2000;
+var manualExpense2 = 15650;
 function buildTicker2Safe(){
   try{
     var totalFund2 = 0;
