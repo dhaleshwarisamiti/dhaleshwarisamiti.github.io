@@ -67,7 +67,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .dh-green{background:#16a34a}
 .dh-blue{background:#2563eb}
 .dh-pink{background:#db2777}
-/* --- এক ঘরে ৮ জন - নতুন --- */
 .dh-all{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-top:6px;text-align:left}
 .dh-all span{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
 .dh-progress{height:6px;background:rgba(255,255,255,.4);border-radius:20px;margin-top:8px;overflow:hidden}
@@ -115,6 +114,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px;text
 .profile-head .p-btn label{width:100%;display:block;text-align:center;padding:12px}
 .profile-head #pAvatar{width:90px!important;height:90px!important;font-size:32px!important}
 }
+/* ===== টিকার ২ - চিকন কালো - আমি বসায় দিছি ===== */
+.ticker2{background:#0f172a;color:#fff;text-align:center;padding:5px 8px;font-size:13px;font-weight:700;min-height:28px;display:flex;align-items:center;justify-content:center}
+.ticker2 span{transition:opacity .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ticker2 span.hide{opacity:0}
+@media(max-width:700px){.ticker2{font-size:12px;padding:4px 6px;min-height:26px}}
 </style>
 </head>
 <body>
@@ -159,7 +163,6 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
     <b>💰 জমা হয়েছে <span id="dhPaid">২৫ হাজার</span></b>
     <small></small>
   </div>
-  <!-- এক ঘরে ৮ জন - নতুন -->
   <div class="dh-box dh-blue" style="flex:1.8;min-width:220px">
     <b>👥  জমা বিবরণী</b>
     <div class="dh-all" id="dhAllNames"></div>
@@ -534,7 +537,6 @@ function dhUpdateTicker(){
   var p = d.target? Math.round(d.paid/d.target*100):0;
   document.getElementById('dhBar').style.width = p+"%";
   document.getElementById('dhPercent').textContent = dhToBn2(p)+"% সম্পন্ন";
-// --- এক ঘরে ৮ জন - জমা অনুযায়ী সিরিয়াল ---
 var paidList = [], unpaidList = [];
 members.forEach(function(m){
   var found = null;
@@ -543,7 +545,6 @@ members.forEach(function(m){
   if(isPaid) paidList.push(m);
   else unpaidList.push(m);
 });
-// জমা দেওয়ারা আগে, জমা দেয়নিরা পরে
 var ordered = paidList.concat(unpaidList);
 var html = "";
 ordered.forEach(function(m, newIdx){
@@ -557,7 +558,48 @@ ordered.forEach(function(m, newIdx){
 }
 document.getElementById('dhMonths').innerHTML = dhMonthNames.map(function(m){ return `<span onclick="event.stopPropagation();dhCurrentMonth='${m}';dhUpdateTicker();document.getElementById('dhMonths').classList.remove('show')">${m}</span>`; }).join('');
 document.addEventListener('click', function(e){ if(!e.target.closest('.dh-red')){ var mm=document.getElementById('dhMonths'); if(mm) mm.classList.remove('show'); } });
+// ===== টিকার ২ - চিকন কালো - আমি বসায় দিছি =====
+var manualExpense2 = 2000;
+var manualExpenseNote2 = "মিটিং নাস্তা";
+var ticker2Msgs = [];
+var ticker2Idx = 0;
+function buildTicker2(){
+  var totalFund2 = 0;
+  var totalDue2 = 0;
+  members.forEach(function(m){
+    totalFund2 += (m.paidNum || m.basePaid || 0);
+    totalDue2 += (m.dueNum !== undefined ? m.dueNum : calcDueFromHistory(m.history));
+  });
+  var balance2 = totalFund2 - manualExpense2;
+  ticker2Msgs = [];
+  ticker2Msgs.push("💰 মোট তহবিল: " + dhToBn2(totalFund2) + " টাকা");
+  ticker2Msgs.push("⚠️ মোট বকেয়া: " + dhToBn2(totalDue2) + " টাকা");
+  ticker2Msgs.push("🧾 আনুষাঙ্গিক খরচ: " + dhToBn2(manualExpense2) + " টাকা - " + manualExpenseNote2);
+  ticker2Msgs.push("✅ বর্তমান ব্যালেন্স: " + dhToBn2(balance2) + " টাকা");
+  var el = document.getElementById('ticker2Text');
+  if(el){ el.textContent = ticker2Msgs[0]; }
+  ticker2Idx = 0;
+}
+function rotateTicker2(){
+  var el = document.getElementById('ticker2Text');
+  if(!el || ticker2Msgs.length===0) return;
+  el.classList.add('hide');
+  setTimeout(function(){
+    ticker2Idx = ticker2Idx + 1;
+    if(ticker2Idx >= ticker2Msgs.length){ ticker2Idx = 0; }
+    el.textContent = ticker2Msgs[ticker2Idx];
+    el.classList.remove('hide');
+  }, 400);
+}
+var _oldRecalc = recalcFromApproved;
+recalcFromApproved = function(){
+  _oldRecalc();
+  buildTicker2();
+};
+buildTicker2();
+setInterval(rotateTicker2, 3000);
 dhUpdateTicker();
 </script>
+  <div class="ticker2"><span id="ticker2Text">💰 মোট তহবিল লোড হচ্ছে...</span></div>
 </body>
 </html>
