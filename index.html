@@ -180,50 +180,39 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 </div>
 <div class="wrap">
 <div id="home" class="page active">
+<div style="position:relative;width:100%;margin:0 auto 16px;overflow:hidden;border-radius:12px;background:#fff">
+<img id="slideImg" src="slide1.jpg.jpeg" style="width:100%;height:340px;object-fit:cover;display:block;transition:opacity 1.2s ease-in-out;opacity:1">
+<button onclick="prevSlide()" style="position:absolute;left:8px;top:45%;background:rgba(0,0,0,0.5);color:white;border:none;padding:8px 12px;border-radius:50%;font-size:18px;">❮</button>
+<button onclick="nextSlide()" style="position:absolute;right:8px;top:45%;background:rgba(0,0,0,0.5);color:white;border:none;padding:8px 12px;border-radius:50%;font-size:18px;">❯</button>
+<div style="text-align:center;position:absolute;bottom:8px;width:100%">
+<span onclick="showSlide(0)" style="cursor:pointer;font-size:22px;color:white;">●</span>
+<span onclick="showSlide(1)" style="cursor:pointer;font-size:22px;color:white;">●</span>
+<span onclick="showSlide(2)" style="cursor:pointer;font-size:22px;color:white;">●</span>
+<span onclick="showSlide(3)" style="cursor:pointer;font-size:22px;color:white;">●</span>
+</div>
+</div>
+<script>
+var slides=["slide1.jpg.jpeg","slide2.jpg.jpeg","slide3.jpg.jpeg","slide4.jpg.jpeg"];
+var sIndex=0;
+function showSlide(n){var img=document.getElementById('slideImg');img.style.opacity=0;setTimeout(function(){sIndex=n;img.src=slides[sIndex];img.style.opacity=1;},1200);}
+function nextSlide(){showSlide((sIndex+1)%4);}
+function prevSlide(){showSlide((sIndex+3)%4);}
+setInterval(nextSlide,6000);
+</script>
 <div class="flex">
 <div class="card">
 <div class="home-head"><h3>সদস্যদের পেমেন্ট অবস্থা - ৮ জন</h3><span class="due-pill">● মোট বকেয়া ৫৫,০০০ টাকা</span></div>
 <div class="month-line">মাসের বিস্তারিত ∨ ডিসেম্বর ২০২৬ ∨</div>
-  <div id="homeList"></div>
+<div id="homeList"></div>
 <button class="btn" style="margin-top:10px" onclick="openDeposit()">💰 টাকা জমা দিলাম</button>
 <div class="card" style="background:#fff7ed;margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3 style="margin:0">⏳ পেন্ডিং জমা - একাউন্টেন্ট Approve করবেন</h3><button id="accBtn" class="btn2" style="background:#1e40af;padding:7px 12px;font-size:13px" onclick="accountantLogin()">🔐 একাউন্টেন্ট লগইন</button></div><div id="pendingList" style="margin-top:10px"><div class="muted">লোড হচ্ছে...</div></div></div>
 </div>
-<div style="flex:1;display:flex;flex-direction:column;gap:16px">
-</div>
-  <div style="position:relative; width:100%; max-width:700px; margin:10px auto; overflow:hidden; border-radius:12px;">
-<img id="slideImg" src="slide1.jpg.jpeg" style="width:100%; height:260px; object-fit:cover; display:block; transition:opacity 1.2s ease-in-out; opacity:1;">
-  <button onclick="prevSlide()" style="position:absolute; left:8px; top:45%; background:rgba(0,0,0,0.5); color:white; border:none; padding:8px 12px; border-radius:50%; font-size:18px;">❮</button>
-  <button onclick="nextSlide()" style="position:absolute; right:8px; top:45%; background:rgba(0,0,0,0.5); color:white; border:none; padding:8px 12px; border-radius:50%; font-size:18px;">❯</button>
-  <div style="text-align:center; position:absolute; bottom:8px; width:100%;">
-    <span onclick="showSlide(0)" style="cursor:pointer; font-size:22px; color:white;">●</span>
-    <span onclick="showSlide(1)" style="cursor:pointer; font-size:22px; color:white;">●</span>
-    <span onclick="showSlide(2)" style="cursor:pointer; font-size:22px; color:white;">●</span>
-    <span onclick="showSlide(3)" style="cursor:pointer; font-size:22px; color:white;">●</span>
-  </div>
-</div>
-<script>
-var slides = ["slide1.jpg.jpeg","slide2.jpg.jpeg","slide3.jpg.jpeg","slide4.jpg.jpeg"];
-var sIndex = 0;
-function showSlide(n){
-  var img = document.getElementById('slideImg');
-  img.style.opacity = 0;
-  setTimeout(function(){
-    sIndex = n;
-    img.src = slides[sIndex];
-    img.style.opacity = 1;
-  }, 1200);
-}
-function nextSlide(){ sIndex = (sIndex+1)%4; showSlide(sIndex); }
-function prevSlide(){ sIndex = (sIndex+3)%4; showSlide(sIndex); }
-setInterval(nextSlide, 6000);
-</script>
-<div class="bluebox">
+<div class="bluebox" style="align-self:flex-start">
 <h3 style="text-align:center">রসিদ আপলোড করুন</h3>
 <p class="muted" style="text-align:center">পেমেন্টের রসিদ আপলোড করে জমা নিশ্চিত করুন</p>
 <div class="paytypes"><span id="payBkash" class="active" onclick="selectPay('bkash')">🌸 bKash</span><span id="payBank" onclick="selectPay('bank')">🏦 Premier Bank</span></div>
 <div class="payinfo" id="payInfo">📱 bKash নাম্বার: <span style="color:#e2136e">01309937647</span><br><small style="font-weight:400;color:#64748b">নাম: Mofikul Islam • Send Money করে রসিদ আপলোড দিন</small></div>
 <div class="upload">☁️ <b>রসিদের ছবি আপলোড করুন</b><br><small>JPG, PNG বা PDF • সর্বোচ্চ 5MB</small><br><br><input type="file" id="receiptFile" accept="image/*" style="display:none" onchange="uploadReceipt(this)"><button class="btn2" style="background:#fff;color:#333;border:1px solid #999" onclick="document.getElementById('receiptFile').click()">ফাইল নির্বাচন করুন</button><div id="receiptPreview"></div></div>
-</div>
 </div>
 </div>
 <div style="text-align:center;font-size:12px;color:#64748b;margin-top:14px">© ২০২৫ ধলেশ্বরী সমিতি • সংস্করণ ২.৮ - Live Hisab Auto Final</div>
