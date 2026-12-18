@@ -377,8 +377,7 @@ function openProfile(idx){
   document.getElementById('pName').textContent=m.name+' ('+m.bn+')';
   document.getElementById('pPhone').textContent='📞 '+m.phone;
   document.getElementById('pJoin').textContent='📅 সদস্য হয়েছেন: '+m.join;
-  document.getElementById('pPaid').textContent='৳'+m.paid;
-  document.getElementById('pDue').textContent='৳'+m.due;
+document.getElementById('pPaid').textContent='৳'+m.basePaid.toLocaleString('bn-BD');  document.getElementById('pDue').textContent='৳'+m.due;
   document.getElementById('pMonths').textContent=m.months;
   document.getElementById('pStatus').textContent=m.status=='Due'?'সদস্য • 🔴 বকেয়া '+m.due+' টাকা':'সদস্য • সক্রিয়';
   document.getElementById('pStatus').className=m.status=='Due'?'pill red':'pill blue';
