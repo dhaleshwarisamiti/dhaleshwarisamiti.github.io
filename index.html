@@ -297,8 +297,8 @@ function buildHistory(untilMonth, withDue){
 const histFull = buildHistory(24,false);
 const histHabib = buildHistory(23,false);
 histHabib.push(["ডিসেম্বর ২০২৬","৫,০০০","বকেয়া"]);
-const histIqbal = buildHistory(23,false);
-histIqbal.push(["ডিসেম্বর ২০২৬","৫,০০০","বকেয়া"]);
+const histIqbal = buildHistory(24,false);
+
 const histMofikul = buildHistory(17,false);
 histMofikul.push(["জুন ২০২৬","৫,০০০","বকেয়া"],["জুলাই ২০২৬","৫,০০০","বকেয়া"],["আগস্ট ২০২৬","৫,০০০","পরিশোধিত"],["সেপ্টেম্বর ২০২৬","৫,০০০","পরিশোধিত"],["অক্টোবর ২০২৬","৫,০০০","পরিশোধিত"],["নভেম্বর ২০২৬","৫,০০০","পরিশোধিত"],["ডিসেম্বর ২০২৬","৫,০০০","পরিশোধিত"]);
 const histMamun = buildHistory(17,false);
@@ -309,7 +309,7 @@ const members=[
 {name:"Al Mamun",bn:"আল মামুন",phone:"+6580293509",join:"১ জানুয়ারি ২০২৫",status:"Due",cls:"greenbg",init:"A",paid:"৮৫,০০০",due:"৩৫,০০০",history:histMamun,photo:"",months:"১৭ মাস (জানু ২০২৫ - মে ২০২৬) + ৭ মাস বকেয়া",extra:"১৭ × ৫,০০০",basePaid:85000,baseHistory:JSON.parse(JSON.stringify(histMamun))},
 {name:"Mofikul Islam",bn:"মফিকুল ইসলাম",phone:"+8801309937647",join:"১ জানুয়ারি ২০২৫",status:"Due",cls:"orange",init:"M",paid:"১,১০,০০০",due:"১০,০০০",history:histMofikul,photo:"",months:"২২ মাস + ২ মাস বকেয়া (জুন-জুলাই)",extra:"২২ × ৫,০০০",basePaid:110000,baseHistory:JSON.parse(JSON.stringify(histMofikul))},
 {name:"Habib Ullah",bn:"হাবিব উল্লাহ",phone:"+6588450689",join:"১ জানুয়ারি ২০২৫",status:"Due",cls:"purple",init:"H",paid:"১,১৫,০০০",due:"৫,০০০",history:histHabib,photo:"",months:"২৩ মাস (জানু ২০২৫ - নভে ২০২৬) + ১ মাস বকেয়া",extra:"২৩ × ৫,০০০",basePaid:115000,baseHistory:JSON.parse(JSON.stringify(histHabib))},
-{name:"Iqbal Hossain",bn:"ইকবাল হোসাইন",phone:"+8801949685101",join:"১ জানুয়ারি ২০২৫",status:"Due",cls:"teal",init:"I",paid:"১,১৫,০০০",due:"৫,০০০",history:histIqbal,photo:"",months:"২৩ মাস (জানু ২০২৫ - নভে ২০২৬) + ১ মাস বকেয়া",extra:"২৩ × ৫,০০০",basePaid:115000,baseHistory:JSON.parse(JSON.stringify(histIqbal))},
+{name:"Iqbal Hossain",bn:"ইকবাল হোসাইন",phone:"+8801949685101",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"teal",init:"I",paid:"১,২০,০০০",due:"০",history:histIqbal,photo:"",months:"২৩ মাস (জানু ২০২৫ - নভে ২০২৬) + ১ মাস বকেয়া",extra:"২৩ × ৫,০০০",basePaid:120000,baseHistory:JSON.parse(JSON.stringify(histIqbal))},
 {name:"Shaha Alam",bn:"শাহা আলম",phone:"+96596672701",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"rose",init:"S",paid:"১,২০,০০০",due:"০",history:histFull,photo:"",months:"২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)",extra:"২৪ × ৫,০০০",basePaid:120000,baseHistory:JSON.parse(JSON.stringify(histFull))},
 {name:"Ali Hossain",bn:"আলি হোসাইন",phone:"+6582633519",join:"১ জানুয়ারি ২০২৫",status:"Active",cls:"sky",init:"A",paid:"১,২০,০০০",due:"০",history:histFull,photo:"",months:"২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)",extra:"২৪ × ৫,০০০",basePaid:120000,baseHistory:JSON.parse(JSON.stringify(histFull))}
 ];
