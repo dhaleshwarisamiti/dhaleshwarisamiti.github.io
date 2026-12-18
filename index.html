@@ -564,7 +564,7 @@ function buildTicker2Safe(){
       totalFund2 += (members[i].paidNum || members[i].basePaid || 0);
      totalDue2 += calcDueFromHistory(members[i].history);
     }   
-    totalFund2 = 940000;
+ // totalFund2 = 940000;
   
     var balance2 = totalFund2 - manualExpense2;
   var f = document.getElementById('t2Fund'); if(f) f.textContent = "👥 সদস্য: " + dhToBn2(8);
