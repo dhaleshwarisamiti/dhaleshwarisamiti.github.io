@@ -582,6 +582,19 @@ if(f){
     alert(msg);
   };
 }
+ var oldProfit = document.getElementById('t2Profit');
+if(oldProfit) oldProfit.remove();
+if(f){
+  var p = document.createElement('span');
+  p.id = 't2Profit';
+  p.className = f.className;
+  p.textContent = "🏦 ব্যাংক মুনাফা: " + dhToBn2(bankProfit2);
+  p.style.cursor = "pointer";
+  p.onclick = function(){
+    alert("ব্যাংক মুনাফা\n\nব্যাংক থেকে পাওয়া মোট মুনাফা: " + dhToBn2(bankProfit2) + "\n\nএই টাকা মূল তহবিলে যোগ করা আছে।");
+  };
+  f.after(p);
+}   
 var d = document.getElementById('t2Due'); if(d){ d.textContent = "🧾 খরচ: " + dhToBn2(manualExpense2); }
 var e = document.getElementById('t2Exp'); if(e) e.textContent = "✅ বর্তমান তহবিল: " + dhToBn2(balance2);
 var b = document.getElementById('t2Bal'); if(b){ b.textContent = "📌 বকেয়া: " + dhToBn2(totalDue2); }
