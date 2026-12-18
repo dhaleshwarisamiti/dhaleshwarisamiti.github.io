@@ -237,7 +237,7 @@ setInterval(nextSlide,6000);
 <div class="flex">
 <div style="flex:1.6;display:flex;flex-direction:column;gap:16px">
 <div class="card profile-head"><div class="avatar" id="pAvatar" style="width:72px;height:72px;font-size:26px">Y</div><div class="p-info"><b id="pName">Yamin Khan</b><div class="muted" id="pPhone">📞 01919191104</div><div class="muted" id="pJoin">📅 সদস্য হয়েছেন: ১ জানুয়ারি ২০২৫</div></div><div class="p-btn"><label class="btn2" style="cursor:pointer">📷 ছবি বদলান<input type="file" accept="image/*" style="display:none" onchange="changePhoto(this)"></label></div></div>
-<div class="card"><h3>আমার তথ্য</h3><div class="row"><span>💰 মোট পরিশোধ</span><b style="color:#16a34a" id="pPaid">৳১,২০,০০০</b></div><div class="row"><span>⚠️ মোট বকেয়া</span><b style="color:#dc2626" id="pDue">৳০</b></div><div class="row"><span>📅 মোট মাস</span><b id="pMonths">২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)</b></div><div class="row"><span>📅 মাসিক চাঁদা</span><b>৳৫,০০০</b></div><div id="pDueBox"></div></div>
+<div class="card"><h3>আমার তথ্য</h3><div class="row"><span>💰 মোট পরিশোধ</span><b style="color:#16a34a" id="pPaid">৳১,২০,০০০</b></div><div class="row"><span>⚠️ মোট বকেয়া</span><b style="color:#dc2626" id="pDue">৳০</b></div><div class="row"><span>📅 মোট মাস</span><b id="pMonths">২৪ মাস (জানু ২০২৫ - ডিসে ২০২৬)</b></div><div class="row"><span>📅 মাসিক চাঁদা</span><b>৳৫,০০০</b></div><div id="pExtra"></div><div id="pDueBox"></div></div>
 <div class="card" id="t1"><h3>পেমেন্ট হিস্ট্রি - পুরা বিস্তারিত</h3><div id="pHistory" style="max-height:400px;overflow:auto"></div></div>
 <div class="card" id="t2" style="display:none"><h3>আমার রিসিপ্ট</h3><div id="pReceipt"><div class="muted">এখনো কোনো রিসিপ্ট আপলোড হয় নাই।</div></div><br><input type="file" accept="image/*" style="display:none" id="profileReceiptFile" onchange="uploadProfileReceipt(this)"><button class="btn2" onclick="document.getElementById('profileReceiptFile').click()">+ রসিদ আপলোড করুন</button></div>
 <div class="card" id="t3" style="display:none"><h3>সেটিংস / ছবি</h3><p class="muted">নিজের ছবি আপলোড করুন, প্রোফাইলে দেখা যাবে - সবাই দেখবে</p><br><label>নাম</label><input id="pNameInput" value="Yamin Khan"><label>মোবাইল</label><input id="pPhoneInput" value="01919191104"><br><br><label class="btn2" style="display:block;text-align:center;cursor:pointer">📷 প্রোফাইল ছবি আপলোড করুন<input type="file" accept="image/*" style="display:none" onchange="changePhoto(this)"></label><br><button class="btn">সেভ করুন</button></div>
@@ -383,6 +383,17 @@ function openProfile(idx){
   document.getElementById('pStatus').textContent=m.status=='Due'?'সদস্য • 🔴 বকেয়া '+m.due+' টাকা':'সদস্য • সক্রিয়';
   document.getElementById('pStatus').className=m.status=='Due'?'pill red':'pill blue';
   document.getElementById('pDueBox').innerHTML=m.status=='Due'?`<div class="dueBox">🔴 বকেয়া আছে: ${m.due} টাকা</div>`:'';
+  var contrib=m.basePaid+2500;
+var totalContrib=members.reduce(function(s,x){return s+x.basePaid+2500;},0);
+var profitShare=15000*contrib/totalContrib;
+var expenseShare=15650*contrib/totalContrib;
+var currentTotal=contrib+profitShare-expenseShare;
+function fmt(n){return n.toLocaleString('bn-BD',{minimumFractionDigits:2,maximumFractionDigits:2});}
+document.getElementById('pExtra').innerHTML=
+'<div class="row"><span>👥 অতিরিক্ত জমা</span><b>৳২,৫০০</b></div>'+
+'<div class="row"><span>🏦 ব্যাংক মুনাফার ভাগ</span><b style="color:#16a34a">+৳'+fmt(profitShare)+'</b></div>'+
+'<div class="row"><span>🧾 খরচের ভাগ</span><b style="color:#dc2626">−৳'+fmt(expenseShare)+'</b></div>'+
+'<div class="row"><span>✅ বর্তমান মোট</span><b style="color:#1e40af;font-size:18px">৳'+fmt(currentTotal)+'</b></div>';
   document.getElementById('pNameInput').value=m.name;
   document.getElementById('pPhoneInput').value=m.phone;
   document.getElementById('pHistory').innerHTML=m.history.map(h=>`<div class="row"><span>${h[0]}</span><span><b>${h[1]} টাকা</b></span><span class="pill ${h[2]=='পরিশোধিত'?'green':'red'}">${h[2]}</span></div>`).join('');
