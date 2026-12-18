@@ -324,6 +324,7 @@ function calcDueFromHistory(hist){
 function recalcFromApproved(){
   members.forEach(m=>{
     m.paidNum = m.basePaid;
+  m.paid = m.paidNum.toLocaleString('bn-BD');
     m.history = JSON.parse(JSON.stringify(m.baseHistory));
     m.dueNum = calcDueFromHistory(m.baseHistory);
     m.due = toBN(m.dueNum);
@@ -338,7 +339,7 @@ function recalcFromApproved(){
     if(!mem) return;
     totalApproved += amt;
     mem.paidNum += amt;
-    mem.paid = toBN(mem.paidNum);
+   mem.paid = mem.paidNum.toLocaleString('bn-BD');
     if(mem.dueNum>0){
       mem.dueNum = Math.max(0, mem.dueNum - amt);
       mem.due = toBN(mem.dueNum);
