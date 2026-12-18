@@ -567,7 +567,7 @@ function buildTicker2Safe(){
  // totalFund2 = 940000;
   
     var balance2 = totalFund2 - manualExpense2;
-  var f = document.getElementById('t2Fund'); if(f) f.textContent = "👥 অতিরিক্ত জমা " + dhToBn2;
+  var f = document.getElementById('t2Fund'); if(f) f.textContent = "👥 অতিরিক্ত জমা " + dhToBn2();
 var d = document.getElementById('t2Due'); if(d){ d.textContent = "🧾 খরচ: " + dhToBn2(manualExpense2); d.style.background = "#2563eb"; d.style.color = "white"; }
 var e = document.getElementById('t2Exp'); if(e) e.textContent = "✅ বর্তমান তহবিল: " + dhToBn2(balance2);
 var b = document.getElementById('t2Bal'); if(b){ b.textContent = "📌 বকেয়া: " + dhToBn2(55000); b.style.background = "#ef4444"; b.style.color = "white"; }
