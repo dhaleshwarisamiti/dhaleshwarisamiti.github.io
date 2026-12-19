@@ -180,25 +180,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 </div>
 <div class="wrap">
 <div id="home" class="page active">
-<div style="position:relative;width:100%;margin:0 auto 16px;overflow:hidden;border-radius:12px;background:#fff">
-<img id="slideImg" src="slide1.jpg.jpeg" style="width:100%;height:340px;object-fit:cover;display:block;transition:opacity 1.2s ease-in-out;opacity:1">
-<button onclick="prevSlide()" style="position:absolute;left:8px;top:45%;background:rgba(0,0,0,0.5);color:white;border:none;padding:8px 12px;border-radius:50%;font-size:18px;">❮</button>
-<button onclick="nextSlide()" style="position:absolute;right:8px;top:45%;background:rgba(0,0,0,0.5);color:white;border:none;padding:8px 12px;border-radius:50%;font-size:18px;">❯</button>
-<div style="text-align:center;position:absolute;bottom:8px;width:100%">
-<span onclick="showSlide(0)" style="cursor:pointer;font-size:22px;color:white;">●</span>
-<span onclick="showSlide(1)" style="cursor:pointer;font-size:22px;color:white;">●</span>
-<span onclick="showSlide(2)" style="cursor:pointer;font-size:22px;color:white;">●</span>
-<span onclick="showSlide(3)" style="cursor:pointer;font-size:22px;color:white;">●</span>
-</div>
-</div>
-<script>
-var slides=["slide1.jpg.jpeg","slide2.jpg.jpeg","slide3.jpg.jpeg","slide4.jpg.jpeg"];
-var sIndex=0;
-function showSlide(n){var img=document.getElementById('slideImg');img.style.opacity=0;setTimeout(function(){sIndex=n;img.src=slides[sIndex];img.style.opacity=1;},1200);}
-function nextSlide(){showSlide((sIndex+1)%4);}
-function prevSlide(){showSlide((sIndex+3)%4);}
-setInterval(nextSlide,6000);
-</script>
+
 <div class="flex">
 <div class="card">
 <div class="home-head"><h3>সদস্যদের পেমেন্ট অবস্থা - ৮ জন</h3><span class="due-pill">● মোট বকেয়া ৫৫,০০০ টাকা</span></div>
