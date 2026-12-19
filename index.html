@@ -187,7 +187,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="month-line" style="display:none">মাসের বিস্তারিত ∨ ডিসেম্বর ২০২৬ ∨</div>
 <div id="homeList" style="display:none"></div>
 <button class="btn" style="margin-top:10px;display:none" onclick="openDeposit()">💰 টাকা জমা দিলাম</button>
-<div class="card" style="background:#fff7ed;margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3 style="margin:0">⏳ পেন্ডিং জমা - একাউন্টেন্ট Approve করবেন</h3><button id="accBtn" class="btn2" style="background:#1e40af;padding:7px 12px;font-size:13px" onclick="accountantLogin()">🔐 একাউন্টেন্ট লগইন</button></div><div id="pendingList" style="margin-top:10px"><div class="muted">লোড হচ্ছে...</div></div></div>
+<div class="card" style="background:#fff7ed;margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3 style="margin:0">⏳ পেন্ডিং জমা - একাউন্টেন্ট Approve করবেন</h3><button id="accBtn" class="btn2" style="background:#1e40af;padding:7px 12px;font-size:13px;display:none" onclick="accountantLogin()">🔐 একাউন্টেন্ট লগইন</button></div><div id="pendingList" style="margin-top:10px"><div class="muted">লোড হচ্ছে...</div></div></div>
 </div>
 <div class="bluebox" style="align-self:flex-start">
 <h3 style="text-align:center">রসিদ আপলোড করুন</h3>
@@ -197,7 +197,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="upload">☁️ <b>রসিদের ছবি আপলোড করুন</b><br><small>JPG, PNG বা PDF • সর্বোচ্চ 5MB</small><br><br><input type="file" id="receiptFile" accept="image/*" style="display:none" onchange="uploadReceipt(this)"><button class="btn2" style="background:#fff;color:#333;border:1px solid #999" onclick="document.getElementById('receiptFile').click()">ফাইল নির্বাচন করুন</button><div id="receiptPreview"></div></div>
 </div>
 </div>
-<div style="text-align:center;font-size:12px;color:#64748b;margin-top:14px">© ২০২৫ ধলেশ্বরী সমিতি • সংস্করণ ২.৮ - Live Hisab Auto Final</div>
+<div id="secretTap" style="text-align:center;font-size:12px;color:#64748b;margin-top:14px;user-select:none;-webkit-user-select:none;touch-action:manipulation">© ২০২৫ ধলেশ্বরী সমিতি • সংস্করণ ২.৮ - Live Hisab Auto Final</div>
 </div>
 <div id="members" class="page">
 <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 style="margin:0">সদস্য তালিকা - ৮ জন</h2><div style="display:flex;gap:10px"><input id="search" placeholder="🔍 সদস্য খুঁজুন..." oninput="filterM()" style="width:200px;margin:0"><button class="btn2">+ নতুন সদস্য</button></div></div><p class="muted" style="margin-top:8px">👆 যেকোনো সদস্যের নামে / কার্ডে প্রেস করলে তার প্রোফাইল খুলে যাবে • 🔴 লাল = বকেয়া আছে</p></div>
@@ -418,7 +418,7 @@ function renderPendings(){
   if(pendingOnly.length==0){list.innerHTML='<div class="muted">এখনো কোনো পেন্ডিং জমা নেই।</div>';return;}
   list.innerHTML=pendings.map((p,i)=>{
     if(p.status!=='Pending') return '';
-    return `<div class="row"><div><b>${p.name}</b><div class="muted">${p.month} • ${formatDate(p.date)} • ${p.method} • ৳${p.amount||p.amt}</div></div><div style="display:flex;gap:6px;align-items:center">${isAccountant ? `<button class="btn-orange" onclick="approvePending(${i})">Approve</button>` : `<span class="muted" style="font-size:11px">🔒 Approve করতে<br>একাউন্টেন্ট লগইন করুন</span>`}<span class="pill orange">⏳ Pending</span></div></div>`;
+    return `<div class="row"><div><b>${p.name}</b><div class="muted">${p.month} • ${formatDate(p.date)} • ${p.method} • ৳${p.amount||p.amt}</div></div><div style="display:flex;gap:6px;align-items:center">${isAccountant ? `<button class="btn-orange" onclick="approvePending(${i})">Approve</button>` : ``}<span class="pill orange">⏳ Pending</span></div></div>`;
   }).join('');
 }
 function approvePending(i){
@@ -595,6 +595,19 @@ var b = document.getElementById('t2Bal'); if(b){ b.textContent = "📌 বকে
 }
 setTimeout(buildTicker2Safe, 800);
 dhUpdateTicker();
+// গোপন ট্যাপ: নিচের © লেখায় ৫ বার দ্রুত চাপলে একাউন্টেন্ট লগইন বাটন দেখা যাবে
+(function(){
+  var btn=document.getElementById('accBtn'), tap=document.getElementById('secretTap');
+  if(!btn||!tap) return;
+  if(isAccountant) btn.style.display='';
+  var count=0, timer=null;
+  tap.addEventListener('click', function(){
+    count++;
+    clearTimeout(timer);
+    timer=setTimeout(function(){ count=0; }, 2000);
+    if(count>=5){ count=0; btn.style.display=''; btn.scrollIntoView({behavior:'smooth',block:'center'}); }
+  });
+})();
 </script>
 </body>
 </html>
