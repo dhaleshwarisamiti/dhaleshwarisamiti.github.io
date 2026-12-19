@@ -183,9 +183,11 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 
 <div class="flex">
 <div class="card">
-<div class="home-head"><h3>সদস্যদের পেমেন্ট অবস্থা - ৮ জন</h3><span class="due-pill">● মোট বকেয়া ৫৫,০০০ টাকা</span></div>
-<div class="month-line">মাসের বিস্তারিত ∨ ডিসেম্বর ২০২৬ ∨</div>
-<div id="homeList"></div>
+<div class="home-head" style="display:none"><h3>সদস্যদের পেমেন্ট অবস্থা - ৮ জন</h3><span class="due-pill">● মোট বকেয়া ৫৫,০০০ টাকা</span></div>
+<div class="month-line" style="display:none">মাসের বিস্তারিত ∨ ডিসেম্বর ২০২৬ ∨</div>
+
+
+<div id="homeList" style="display:none"></div>
 <button class="btn" style="margin-top:10px" onclick="openDeposit()">💰 টাকা জমা দিলাম</button>
 <div class="card" style="background:#fff7ed;margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3 style="margin:0">⏳ পেন্ডিং জমা - একাউন্টেন্ট Approve করবেন</h3><button id="accBtn" class="btn2" style="background:#1e40af;padding:7px 12px;font-size:13px" onclick="accountantLogin()">🔐 একাউন্টেন্ট লগইন</button></div><div id="pendingList" style="margin-top:10px"><div class="muted">লোড হচ্ছে...</div></div></div>
 </div>
