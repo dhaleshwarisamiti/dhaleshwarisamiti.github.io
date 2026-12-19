@@ -189,14 +189,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <button class="btn" style="margin-top:10px" onclick="openDeposit()">💰 টাকা জমা দিলাম</button>
 <div class="card" style="background:#fff7ed;margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3 style="margin:0">⏳ পেন্ডিং জমা - একাউন্টেন্ট Approve করবেন</h3><button id="accBtn" class="btn2" style="background:#1e40af;padding:7px 12px;font-size:13px" onclick="accountantLogin()">🔐 একাউন্টেন্ট লগইন</button></div><div id="pendingList" style="margin-top:10px"><div class="muted">লোড হচ্ছে...</div></div></div>
 </div>
-<div class="bluebox" style="align-self:flex-start">
-<h3 style="text-align:center">রসিদ আপলোড করুন</h3>
-<p class="muted" style="text-align:center">পেমেন্টের রসিদ আপলোড করে জমা নিশ্চিত করুন</p>
-<div class="paytypes"><span id="payBkash" class="active" onclick="selectPay('bkash')">🌸 bKash</span><span id="payBank" onclick="selectPay('bank')">🏦 Premier Bank</span></div>
-<div class="payinfo" id="payInfo">📱 bKash নাম্বার: <span style="color:#e2136e">01309937647</span><br><small style="font-weight:400;color:#64748b">নাম: Mofikul Islam • Send Money করে রসিদ আপলোড দিন</small></div>
-<div class="upload">☁️ <b>রসিদের ছবি আপলোড করুন</b><br><small>JPG, PNG বা PDF • সর্বোচ্চ 5MB</small><br><br><input type="file" id="receiptFile" accept="image/*" style="display:none" onchange="uploadReceipt(this)"><button class="btn2" style="background:#fff;color:#333;border:1px solid #999" onclick="document.getElementById('receiptFile').click()">ফাইল নির্বাচন করুন</button><div id="receiptPreview"></div></div>
-</div>
-</div>
+
 <div style="text-align:center;font-size:12px;color:#64748b;margin-top:14px">© ২০২৫ ধলেশ্বরী সমিতি • সংস্করণ ২.৮ - Live Hisab Auto Final</div>
 </div>
 <div id="members" class="page">
