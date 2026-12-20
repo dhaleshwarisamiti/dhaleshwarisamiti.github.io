@@ -197,6 +197,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
       <h3 style="margin:0">⏳ পেন্ডিং জমা - একাউন্টেন্ট Approve করবেন</h3>
       <button id="accBtn" class="btn2" style="background:#1e40af;padding:7px 12px;font-size:13px" onclick="accountantLogin()">🔐 একাউন্টেন্ট লগইন</button>
     </div>
+    <div id="skippedNote" style="display:none;margin-top:10px;padding:8px 10px;background:#fef3c7;border-radius:8px;font-size:12px;color:#92400e;font-weight:700"></div>
     <div id="pendingList" style="margin-top:10px"><div class="muted">লোড হচ্ছে...</div></div>
   </div>
 
@@ -351,6 +352,7 @@ members.forEach(function(m){
 });
 
 let pendings = [];
+let skippedApproved = [];   // আগে থেকে পরিশোধিত মাসের Approved জমা, যেগুলো গোনা হয়নি
 let receipts = {};          // সদস্যের নাম অনুযায়ী আলাদা রসিদ
 let currentIndex = 0;
 
@@ -368,12 +370,21 @@ function recalcFromApproved(){
     m.paidNum = m.basePaid;
     m.history = JSON.parse(JSON.stringify(m.baseHistory));
   });
+  skippedApproved = [];
   pendings.forEach(function(p){
     if(p.status!=='Approved') return;
     var amt = bnToNum(p.amount||p.amt);
     if(!amt) return;
     var mem = members.find(function(x){ return x.name===p.name; });
     if(!mem) return;
+    // ওই মাস আগে থেকেই পরিশোধিত (বকেয়া নেই) হলে আবার গোনা হবে না
+    var monthPaid = false, monthDue = false;
+    mem.history.forEach(function(h){
+      if(h[0]!==p.month) return;
+      if(h[2]==='পরিশোধিত') monthPaid = true;
+      else if(h[2]==='বকেয়া') monthDue = true;
+    });
+    if(monthPaid && !monthDue){ skippedApproved.push({name:mem.short, month:p.month}); return; }
     mem.paidNum += amt;
     // যে মাসের জমা, সেই মাসের বকেয়া থাকলে শুধু সেটাই কাটবে
     var idx = -1;
@@ -396,7 +407,24 @@ function recalcFromApproved(){
     m.paid = fmtBN(m.paidNum);
     m.status = m.dueNum>0 ? 'Due' : 'Active';
   });
+  calcShares();
   renderAll();
+}
+// প্রত্যেকের বর্তমান মোট = জমা + অতিরিক্ত জমা + মুনাফার ভাগ − খরচের ভাগ (জমার অনুপাতে)
+function calcShares(){
+  var totalContrib = members.reduce(function(s,x){ return s + x.paidNum + EXTRA_PER_MEMBER; }, 0);
+  members.forEach(function(m){
+    m.contrib = m.paidNum + EXTRA_PER_MEMBER;
+    m.profitShare = BANK_PROFIT*m.contrib/totalContrib;
+    m.expenseShare = EXPENSE*m.contrib/totalContrib;
+    m.current = m.contrib + m.profitShare - m.expenseShare;
+  });
+}
+function renderSkipped(){
+  var el = document.getElementById('skippedNote'); if(!el) return;
+  if(!skippedApproved.length){ el.style.display = 'none'; el.textContent = ''; return; }
+  el.style.display = '';
+  el.textContent = '⚠️ ' + toBnDigits(skippedApproved.length) + 'টি Approved জমা গণনায় ধরা হয়নি (ওই মাস আগেই পরিশোধিত): ' + skippedApproved.map(function(s){ return s.name+' ('+s.month+')'; }).join(', ');
 }
 function renderAll(){
   renderM(members);
@@ -405,6 +433,7 @@ function renderAll(){
   renderChart();
   refreshTicker2();
   dhUpdateTicker();
+  renderSkipped();
   if(document.getElementById('profile').classList.contains('active')) openProfile(currentIndex);
 }
 
@@ -415,7 +444,7 @@ function renderM(list){
   document.getElementById('memberTitle').textContent = 'সদস্য তালিকা - '+toBnDigits(members.length)+' জন';
   document.getElementById('memberGrid').innerHTML = list.map(function(m){
     var idx = members.indexOf(m);
-    return '<div class="card member" onclick="openProfile('+idx+')"><div class="avatar '+m.cls+'">'+avatarHTML(m)+'</div><div class="mname">'+m.name+'</div><div style="font-size:13px;color:#475569">'+m.bn+'</div><div class="muted">📞 '+m.phone+'</div><div class="muted">যোগদান: '+m.join+'</div><br>'+statusPill(m)+'<div style="font-size:12px;margin-top:6px">মোট জমা: '+m.paid+'</div><div class="hint">প্রোফাইল দেখুন →</div></div>';
+    return '<div class="card member" onclick="openProfile('+idx+')"><div class="avatar '+m.cls+'">'+avatarHTML(m)+'</div><div class="mname">'+m.name+'</div><div style="font-size:13px;color:#475569">'+m.bn+'</div><div class="muted">📞 '+m.phone+'</div><div class="muted">যোগদান: '+m.join+'</div><br>'+statusPill(m)+'<div style="font-size:12px;margin-top:6px">বর্তমান মোট: '+fmtBN(m.current)+'</div><div class="hint">প্রোফাইল দেখুন →</div></div>';
   }).join('');
 }
 function filterM(){
@@ -499,11 +528,7 @@ function openProfile(idx){
   document.getElementById('pStatus').textContent = m.status=='Due' ? 'সদস্য • 🔴 বকেয়া '+m.due+' টাকা' : 'সদস্য • সক্রিয়';
   document.getElementById('pStatus').className = m.status=='Due' ? 'pill red' : 'pill blue';
   document.getElementById('pDueBox').innerHTML = m.status=='Due' ? '<div class="dueBox">🔴 বকেয়া আছে: '+m.due+' টাকা</div>' : '';
-  var contrib = m.paidNum + EXTRA_PER_MEMBER;
-  var totalContrib = members.reduce(function(s,x){ return s + x.paidNum + EXTRA_PER_MEMBER; }, 0);
-  var profitShare = BANK_PROFIT*contrib/totalContrib;
-  var expenseShare = EXPENSE*contrib/totalContrib;
-  var currentTotal = contrib + profitShare - expenseShare;
+  var profitShare = m.profitShare, expenseShare = m.expenseShare, currentTotal = m.current;
   document.getElementById('pExtra').innerHTML =
     '<div class="row"><span>👥 অতিরিক্ত জমা</span><b>৳'+fmtBN(EXTRA_PER_MEMBER)+'</b></div>'+
     '<div class="row"><span>🏦 ব্যাংক মুনাফার ভাগ</span><b style="color:#16a34a">+৳'+fmtBN2(profitShare)+'</b></div>'+
