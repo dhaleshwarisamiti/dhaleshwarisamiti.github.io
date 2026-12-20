@@ -272,7 +272,7 @@ document.getElementById('sitePass').addEventListener('keypress', function(e){ if
 <div class="modal" id="depositModal"><div class="modalBox"><h3>💰 টাকা জমা দিলাম</h3><p class="muted">ফর্ম পূরণ করে সাবমিট করলে Pending থাকবে। একাউন্টেন্ট যাচাই করে Approve করলে তবেই হিসাব হবে।</p><br>
 <label>সদস্যের নাম *</label><select id="dName"><option>Yamin Khan</option><option>Sanal Nazir</option><option>Al Mamun</option><option>Mofikul Islam</option><option>Habib Ullah</option><option>Iqbal Hossain</option><option>Shaha Alam</option><option>Ali Hossain</option></select>
 <label>তারিখ *</label><input type="date" id="dDate">
-<label>মাস *</label><select id="dMonth"><option>ডিসেম্বর ২০২৬</option><option>নভেম্বর ২০২৬</option><option>অক্টোবর ২০২৬</option><option>সেপ্টেম্বর ২০২৬</option><option>আগস্ট ২০২৬</option><option>জুলাই ২০২৬</option><option>জুন ২০২৬</option><option>মে ২০২৬</option></select>
+<label>মাস *</label><select id="dMonth"><option>মে ২০২৬</option><option>জুন ২০২৬</option><option>জুলাই ২০২৬</option><option>আগস্ট ২০২৬</option><option>সেপ্টেম্বর ২০২৬</option><option>অক্টোবর ২০২৬</option><option>নভেম্বর ২০২৬</option><option selected>ডিসেম্বর ২০২৬</option><option>জানুয়ারি ২০২৭</option><option>ফেব্রুয়ারি ২০২৭</option><option>মার্চ ২০২৭</option><option>এপ্রিল ২০২৭</option><option>মে ২০২৭</option><option>জুন ২০২৭</option><option>জুলাই ২০২৭</option><option>আগস্ট ২০২৭</option><option>সেপ্টেম্বর ২০২৭</option><option>অক্টোবর ২০২৭</option><option>নভেম্বর ২০২৭</option><option>ডিসেম্বর ২০২৭</option></select>
 <label>অংক (টাকা) *</label><input type="number" id="dAmount" value="5000" placeholder="যেমন: 5000">
 <label>পেমেন্ট মাধ্যম</label><select id="dMethod"><option>bKash - 01309937647 (Mofikul Islam)</option><option>Premier Bank - 019812100003021</option></select>
 <br><br><button class="btn" onclick="submitDeposit()">সাবমিট করুন - Pending থাকবে</button><br><br><button class="btn-gray" style="width:100%" onclick="closeDeposit()">বন্ধ করুন</button></div></div>
@@ -709,7 +709,7 @@ function renderReceipts(){
 }
 
 /* ===== টিকার ১ ===== */
-var dhMonthNames = ["জানুয়ারি ২০২৬","ফেব্রুয়ারি ২০২৬","মার্চ ২০২৬","এপ্রিল ২০২৬","মে ২০২৬","জুন ২০২৬","জুলাই ২০২৬","আগস্ট ২০২৬","সেপ্টেম্বর ২০২৬","অক্টোবর ২০২৬","নভেম্বর ২০২৬","ডিসেম্বর ২০২৬","জানুয়ারি ২০২৭"];
+var dhMonthNames = ["জানুয়ারি ২০২৬","ফেব্রুয়ারি ২০২৬","মার্চ ২০২৬","এপ্রিল ২০২৬","মে ২০২৬","জুন ২০২৬","জুলাই ২০২৬","আগস্ট ২০২৬","সেপ্টেম্বর ২০২৬","অক্টোবর ২০২৬","নভেম্বর ২০২৬","ডিসেম্বর ২০২৬","জানুয়ারি ২০২৭","ফেব্রুয়ারি ২০২৭","মার্চ ২০২৭","এপ্রিল ২০২৭","মে ২০২৭","জুন ২০২৭","জুলাই ২০২৭","আগস্ট ২০২৭","সেপ্টেম্বর ২০২৭","অক্টোবর ২০২৭","নভেম্বর ২০২৭","ডিসেম্বর ২০২৭"];
 var dhCurrentMonth = "ডিসেম্বর ২০২৬";
 function dhFormat2(n){
   if(n>=1000) return toBnDigits(Math.round(n/1000)) + " হাজার";
